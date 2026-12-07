@@ -60,8 +60,8 @@ content; when you change one, change the other.
   town-specific detail.
 - One `<h1>` per page; every image has alt text; every page has a canonical tag.
 - Business schema: every page uses the same `HomeAndConstructionBusiness` node with
-  `@id` `https://alphagutterco.com/#business` (copied from the homepage; only the homepage adds
-  `review`). Town-specific cities go on the page's `Service` node, not on the business node.
+  `@id` `https://alphagutterco.com/#business` (copied from the homepage). No `review` list in schema: Google flags reviews without
+  `aggregateRating` as an error (removed 2026-12), and self-published `aggregateRating` is banned. Town-specific cities go on the page's `Service` node, not on the business node.
 - `<meta charset>` is the first tag in `<head>`; titles stay at or under about 60 characters and
   descriptions under about 155.
 
