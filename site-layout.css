@@ -227,3 +227,110 @@ html:has(:focus-visible) { scroll-behavior: auto; }
   .section-detail { flex-direction: column; }
   .color-note a { display: flex; }
 }
+
+/* Home: shared column lines for the truck, order example, photos and form. */
+.home {
+  --pair-gap: clamp(32px, 4vw, 56px);
+  --pair: repeat(2, minmax(0, 1fr));
+}
+.home main > section:not(#reviews) { padding-block: var(--section-gap); }
+.home .wrap { padding-inline: var(--gutter); }
+.home .hero .wrap { padding-block: 0; }
+.home .hero .wrap, .home .run-sheet .wrap, .home #reviews .wrap { align-items: start; }
+.home .hero h1 { font-size: clamp(2.6rem, 5vw, 4.45rem); }
+.home .hero .lead { max-width: 42ch; }
+.home .truck { width: 100%; }
+.home .hero-photo { max-width: none; aspect-ratio: 1.43; }
+.truck a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: #e2e6ec;
+  font-weight: 600;
+}
+.truck a span { font-size: 1.4rem; color: #ff9052; }
+.truck a:hover { text-decoration: underline; }
+.home .mobile-bar.redundant:not(:focus-within) { display: none; }
+.home .btn {
+  font: 700 1rem/1.2 "Barlow Semi Condensed", sans-serif;
+  letter-spacing: .025em;
+  padding: 14px 18px;
+  min-height: 50px;
+}
+.home #reviews figure { margin: 0; }
+.home #reviews blockquote { max-width: 52ch; }
+.run-lengths { margin: 16px 0; }
+.run-lengths div {
+  display: grid;
+  grid-template-columns: 46px 1fr 54px;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.run-lengths span {
+  height: 12px;
+  background: linear-gradient(var(--orange),var(--orange)) center / 100% 3px no-repeat;
+  border-inline: 2px solid var(--ink);
+}
+.run-lengths div + div span { width: 87.5%; }
+.home .sec-head h2 { margin-top: 0; }
+.home .sec-head { margin-bottom: 32px; }
+.home #services .svc-card { display: grid; grid-template-columns: 40px 1fr; gap: 0 16px; align-content: start; }
+.svc-card svg {
+  grid-row: span 3;
+  fill: none;
+  stroke: var(--orange-dark);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+.home #services .section-detail, .home #process .section-detail { justify-content: flex-start; }
+#process .wrap { display: grid; }
+#process .sec-head, #process .section-detail { grid-column: 1 / -1; }
+#process .section-detail { margin-top: 16px; }
+#process #work { width: 100%; }
+#process .gallery-controls { top: calc(50% - 30px); }
+#process .gallery-dots { margin-top: 10px; }
+#process .gallery-viewport { border: 0; box-shadow: none; }
+#process .photo-slot .ps-cap { background: #171b21; text-align: center; }
+#process .gallery-dot::after { border-color: #fc9b65; }
+#process .gallery-dot.active::after { background: #fc9b65; }
+.home .feat-list li:first-child { padding-top: 0; }
+.home .area-grid { gap: 24px var(--pair-gap); }
+.home .area-note { margin-top: 0; }
+@media (min-width: 881px) {
+  .home .hero .wrap, .home .run-sheet .wrap, .home #reviews .wrap,
+  .home .quote-grid, .home .why-grid, #process .wrap {
+    grid-template-columns: var(--pair);
+    column-gap: var(--pair-gap);
+    align-items: start;
+  }
+  .home #reviews figure { display: flex; flex-direction: column; height: 100%; }
+  .home #reviews figcaption { margin-top: auto; padding-top: 10px; }
+}
+@media (max-width: 880px) {
+  .home .hero .wrap, .home .run-sheet .wrap, .home #reviews .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .home .hero .lead, .home .route { max-width: 54ch; }
+  .home #reviews figure + figure { border-top: 1px solid #ddd9d1; padding-top: 18px; }
+  .home .area-grid { gap: 12px; }
+  .home .area-col { padding: 16px 0; }
+  #process .wrap { grid-template-columns: minmax(0,1fr); }
+  #process #work { margin-top: 16px; }
+  .home #services .svc-grid { gap: 0; }
+}
+@media (max-width: 600px) {
+  .home .hero .wrap { gap: 20px; }
+  .home .hero h1 { font-size: clamp(2.4rem, 11vw, 3.75rem); }
+  .home .hero .lead { margin-top: 14px; }
+  .home .btn { padding-inline: 10px; letter-spacing: .01em; }
+  .home .hero-links { justify-content: space-between; }
+  .home .truck a { font-size: .92rem; }
+  .home .btn { font-size: .95rem; }
+  .home .svc-card h3 { overflow-wrap: anywhere; }
+  .home .sec-head { margin-bottom: 24px; }
+  .home #services .section-detail, .home #process .section-detail { align-items: start; }
+}
