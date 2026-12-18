@@ -102,7 +102,7 @@
       "name": "How fast can Alpha deliver seamless gutter?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Same-day and next-day delivery depend on the route and available materials. Call or text early with the profile, color, lengths, job town, and timeline so Alpha can confirm pricing and delivery."
+        "text": "Call or text before noon to request same-day delivery. Availability depends on distance, the truck schedule and stock. Next-day delivery is standard. Confirm the drop window before scheduling your crew."
       }
     },
     {
@@ -110,7 +110,7 @@
       "name": "What gutter sizes and materials are available?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Alpha fabricates 5-inch and 6-inch K-style seamless aluminum gutter, plus downspouts, elbows, miters, end caps, outlets, hangers, and leaf protection."
+        "text": "Alpha uses .032-inch aluminum for both 5″ and 6″ K-style seamless gutters in every aluminum color. Ask separately about copper and specialty finishes."
       }
     },
     {
@@ -119,6 +119,54 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Alpha serves Southcoast Massachusetts, Metro West, and Greater Boston from its New Bedford base. If your town is nearby, call or text to confirm coverage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long can a seamless gutter run be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Alpha can fabricate very long runs if there’s enough clear space behind the truck. Call or text 508-496-5173 with your longest run and job location so we can confirm availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I send for a gutter quote?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Include the job town and ZIP, delivery deadline, size, color, length of each run and counts for matching parts. Tell us where the truck can park."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you match an existing gutter color?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Text the finish name or a photo in daylight. We can check the closest available finish and matching parts. Confirm the physical color before ordering."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I order 5″ or 6″ K-style gutter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 6″ profile has a wider channel. Ask your installer to check roof area, pitch and downspout layout. For a partial replacement, match the existing profile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I order in Portuguese or Spanish?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Call or text 508-496-5173 in English, Portuguese or Spanish."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I order gutters for my own installer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Homeowners can order materials directly. Have your installer confirm the measurements, profile and parts list before fabrication. Your installer handles the work on the house."
       }
     }
   ]
@@ -478,6 +526,8 @@
   }
   .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--orange);}
   .field textarea{resize:vertical;min-height:88px;}
+  .run-options{border-block:1px solid #bdb9b1;margin:0 0 12px;}
+  .run-options summary{padding:13px 0;cursor:pointer;font-weight:600;color:var(--orange-dark);}
   .form-card .btn{width:100%;margin-top:6px;}
   .form-note{font-size:.82rem;color:var(--text-soft);margin-top:12px;text-align:center;}
   .form-msg{
@@ -546,7 +596,7 @@
 <!-- ============ TOP BAR ============ -->
 <div class="topbar">
   <div class="wrap">
-    <div class="tb-left">Family-operated &nbsp;<span class="dot">&#9670;</span>&nbsp; On-site fabrication &nbsp;<span class="dot">&#9670;</span>&nbsp; Same-day &amp; next-day delivery &nbsp;<span class="dot">&#9670;</span>&nbsp; English &middot; Portugu&ecirc;s &middot; Espa&ntilde;ol</div>
+    <div class="tb-left">Materials only &nbsp;<span class="dot">&#9670;</span>&nbsp; On-site fabrication &nbsp;<span class="dot">&#9670;</span>&nbsp; Same-day &amp; next-day delivery &nbsp;<span class="dot">&#9670;</span>&nbsp; English &middot; Portugu&ecirc;s &middot; Espa&ntilde;ol</div>
     <div class="tb-right">
       <a href="mailto:info@alphagutterco.com">info@alphagutterco.com</a>
       <a href="tel:+15084965173"><b>508-496-5173</b></a>
@@ -589,8 +639,8 @@
   <div class="wrap">
     <div class="hero-copy">
       <h1>Custom Gutters,<br><span class="hl">Cut &amp; Dropped</span><br>At Your Job.</h1>
-      <p class="lead">We form 5″ and 6″ K-style seamless aluminum gutter on site for contractors. Your crew installs it.</p>
-      <p class="route"><strong>Need gutter today?</strong> Call with your job town to check same-day or next-day availability.</p>
+      <p class="lead">We form 5″ and 6″ K-style seamless gutters on site in Eastern Massachusetts. Materials only. Your crew installs.</p>
+      <p class="route"><strong>Need gutter today?</strong> Call or text before noon. We’ll check your town, route and stock.</p>
       <div class="order-actions">
           <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="home hero phone">Call 508-496-5173</a>
           <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="home hero text">Text my run sheet</a>
@@ -623,7 +673,7 @@
   </div>
 </section>
 
-<section class="run-sheet">
+<section class="run-sheet" id="run-sheet">
   <div class="wrap">
     <div>
       <h2>How should I list my gutter lengths?</h2>
@@ -651,15 +701,15 @@
 <section id="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Gutter sizes, parts &amp; delivery</h2>
-      <p class="intro">Choose your gutter profile, then add matching downspouts and fittings to the same order.</p>
+      <h2>What we supply</h2>
+      <p class="intro">Alpha uses .032-inch aluminum for both 5″ and 6″ K-style seamless gutters in every aluminum color.</p>
     </div>
     <div class="svc-grid">
       <div class="svc-card">
         <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44"><path d="M5 10v25h21c0-14 11-9 11-23h-7m-25 1h4m0 2v16h14c1-6 6-8 8-14"/></svg>
         <div class="spec">5&Prime; &amp; 6&Prime; &middot; Aluminum</div>
         <h3>Seamless K-Style Gutter</h3>
-        <p>Continuous runs fabricated on site to the lengths on your run sheet.</p>
+        <p>For very long runs, send the longest length and job location so we can check clearance behind the truck.</p>
       </div>
       <div class="svc-card">
         <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44"><path d="M7 5h20l8 4v28l-8 4H7zM7 5l7 4h21M14 9v32m5-27v22m5-22v22m5-22v20"/></svg>
@@ -671,13 +721,13 @@
         <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44"><path d="M6 5h15v12l6 6h12v15H21L6 23zM6 18l15-2m7 7-2 15M11 5v10m18 13h10"/></svg>
         <div class="spec">A / B / 45&deg; &middot; Strip &amp; Box</div>
         <h3>Elbows &amp; Miters</h3>
-        <p>Count inside and outside corners separately. Include the angle and type of each elbow.</p>
+        <p>Specify A or B elbows, zig-zag offsets and inside or outside corners. Ask about 6″ box miters.</p>
       </div>
       <div class="svc-card">
         <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44"><path d="M4 10h36v7H4zM7 17l5 9h5v11h10V26h5l5-9M17 26h10M20 30v4m4-4v4"/></svg>
         <div class="spec">Finishing hardware</div>
         <h3>End Caps, Outlets &amp; Hangers</h3>
-        <p>Include left and right end caps, drop outlets, hidden hangers, screws and pipe bands.</p>
+        <p>List left and right end caps, 3⅜″ round outlets and hangers. Painted screws come in White, Black, Musket Brown and Royal Brown.</p>
       </div>
       <div class="svc-card">
         <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44"><path d="M4 29l9-18h27l-9 18zM4 29v5h27v-5m0 5 9-18v-5M12 19h24M9 24h24M19 11l-9 18m16-18-9 18m16-18-9 18"/></svg>
@@ -700,8 +750,8 @@
 <section id="process">
   <div class="wrap">
     <div class="sec-head">
-      <h2>How cut &amp; drop works</h2>
-      <p class="intro">Send the measurements. We bring the machine and form each run where your crew will hang it.</p>
+      <h2>How does cut &amp; drop work?</h2>
+      <p class="intro">Our truck carries the aluminum coil and gutter machine. We form each run on site so your crew can skip hauling long pieces from the supply house.</p>
     </div>
     <ol class="steps">
       <li class="step">
@@ -729,24 +779,24 @@
       <div class="gallery-carousel" role="region" aria-roledescription="carousel" aria-label="Alpha Seamless Gutter photo gallery">
         <div class="gallery-viewport">
           <div class="gallery-track">
-            <!-- PHOTO 1: Alpha mobile gutter machine close-up -->
+            <!-- PHOTO 1: Alpha box truck fabricating gutter -->
+            <div class="gallery-slide">
+              <div class="photo-slot">
+                <img src="assets/gallery-alpha-truck-work-960.webp"
+                     srcset="assets/gallery-alpha-truck-work-480.webp 480w, assets/gallery-alpha-truck-work-560.webp 560w, assets/gallery-alpha-truck-work-720.webp 720w, assets/gallery-alpha-truck-work-816.webp 816w, assets/gallery-alpha-truck-work-960.webp 960w"
+                     sizes="(max-width: 880px) min(100vw - 40px, 92vw), calc((min(100vw, 1200px) - clamp(40px, 8vw, 96px) - min(4vw, 56px)) / 2)"
+                     alt="Alpha Seamless Gutter box truck fabricating a long seamless gutter run" width="960" height="720" loading="lazy" decoding="async">
+                <div class="ps-cap">One continuous run from the truck</div>
+              </div>
+            </div>
+            <!-- PHOTO 2: Alpha mobile gutter machine close-up -->
             <div class="gallery-slide">
               <div class="photo-slot">
                 <img src="assets/gallery-machine-closeup-960.webp"
                      srcset="assets/gallery-machine-closeup-480.webp 480w, assets/gallery-machine-closeup-560.webp 560w, assets/gallery-machine-closeup-720.webp 720w, assets/gallery-machine-closeup-816.webp 816w, assets/gallery-machine-closeup-960.webp 960w"
                      sizes="(max-width: 880px) min(100vw - 40px, 92vw), calc((min(100vw, 1200px) - clamp(40px, 8vw, 96px) - min(4vw, 56px)) / 2)"
                      alt="Alpha Seamless Gutter mobile machine with aluminum gutter coil inside the truck" width="960" height="720" loading="lazy" decoding="async">
-                <div class="ps-cap">Mobile Gutter Machine</div>
-              </div>
-            </div>
-            <!-- PHOTO 2: Alpha machine running seamless gutter -->
-            <div class="gallery-slide">
-              <div class="photo-slot">
-                <img src="assets/gallery-machine-running-960.webp"
-                     srcset="assets/gallery-machine-running-480.webp 480w, assets/gallery-machine-running-560.webp 560w, assets/gallery-machine-running-720.webp 720w, assets/gallery-machine-running-816.webp 816w, assets/gallery-machine-running-960.webp 960w"
-                     sizes="(max-width: 880px) min(100vw - 40px, 92vw), calc((min(100vw, 1200px) - clamp(40px, 8vw, 96px) - min(4vw, 56px)) / 2)"
-                     alt="Seamless gutter being fabricated from the back of the Alpha box truck" width="960" height="720" loading="lazy" decoding="async">
-                <div class="ps-cap">Cut On Site</div>
+                <div class="ps-cap">Aluminum coil inside the truck</div>
               </div>
             </div>
             <!-- PHOTO 3: Alpha gutter machine detail -->
@@ -756,17 +806,17 @@
                      srcset="assets/gallery-machine-detail-480.webp 480w, assets/gallery-machine-detail-560.webp 560w, assets/gallery-machine-detail-720.webp 720w, assets/gallery-machine-detail-816.webp 816w, assets/gallery-machine-detail-960.webp 960w"
                      sizes="(max-width: 880px) min(100vw - 40px, 92vw), calc((min(100vw, 1200px) - clamp(40px, 8vw, 96px) - min(4vw, 56px)) / 2)"
                      alt="Close-up of Alpha Seamless Gutter machine controls and aluminum coil inside the truck" width="960" height="720" loading="lazy" decoding="async">
-                <div class="ps-cap">Machine Detail</div>
+                <div class="ps-cap">Roll-forming machine inside the truck</div>
               </div>
             </div>
-            <!-- PHOTO 4: Alpha box truck fabricating gutter -->
+            <!-- PHOTO 4: Alpha machine running seamless gutter -->
             <div class="gallery-slide">
               <div class="photo-slot">
-                <img src="assets/gallery-alpha-truck-work-960.webp"
-                     srcset="assets/gallery-alpha-truck-work-480.webp 480w, assets/gallery-alpha-truck-work-560.webp 560w, assets/gallery-alpha-truck-work-720.webp 720w, assets/gallery-alpha-truck-work-816.webp 816w, assets/gallery-alpha-truck-work-960.webp 960w"
+                <img src="assets/gallery-machine-running-960.webp"
+                     srcset="assets/gallery-machine-running-480.webp 480w, assets/gallery-machine-running-560.webp 560w, assets/gallery-machine-running-720.webp 720w, assets/gallery-machine-running-816.webp 816w, assets/gallery-machine-running-960.webp 960w"
                      sizes="(max-width: 880px) min(100vw - 40px, 92vw), calc((min(100vw, 1200px) - clamp(40px, 8vw, 96px) - min(4vw, 56px)) / 2)"
-                     alt="Alpha Seamless Gutter box truck fabricating a long seamless gutter run" width="960" height="720" loading="lazy" decoding="async">
-                <div class="ps-cap">Alpha Box Truck</div>
+                     alt="Seamless gutter being fabricated from the back of the Alpha box truck" width="960" height="720" loading="lazy" decoding="async">
+                <div class="ps-cap">Gutter coming off the machine</div>
               </div>
             </div>
             <!-- PHOTO 5: Finished residential gutter roofline -->
@@ -776,7 +826,7 @@
                      srcset="assets/gallery-finished-roofline-480.webp 480w, assets/gallery-finished-roofline-560.webp 560w, assets/gallery-finished-roofline-720.webp 720w"
                      sizes="(max-width: 880px) min(100vw - 40px, 92vw), calc((min(100vw, 1200px) - clamp(40px, 8vw, 96px) - min(4vw, 56px)) / 2)"
                      alt="Finished residential roofline with clean white seamless gutters" width="720" height="540" loading="lazy" decoding="async">
-                <div class="ps-cap">Finished Roofline</div>
+                <div class="ps-cap">Finished roofline · Your crew installs</div>
               </div>
             </div>
           </div>
@@ -788,7 +838,7 @@
         <div class="gallery-dots" role="group" aria-label="Choose gallery photo"></div>
       </div>
     </div>
-    <p class="section-detail"><a href="/cut-and-drop-gutter-fabrication">Fabrication details</a> <a href="/same-day-gutter-delivery">Delivery timing and orders</a></p>
+    <p class="section-detail"><a href="/cut-and-drop-gutter-fabrication">See how we form each run</a> <a href="/same-day-gutter-delivery">Delivery timing and orders</a></p>
 
   </div>
 </section>
@@ -833,7 +883,7 @@
           <span class="chk">&#10003;</span>
           <div>
             <h3>What will the order cost?</h3>
-            <p>Ask for a delivered quote that includes your run lengths, finish and accessory counts.</p>
+            <p>Call or text with your job town and run sheet for a delivered quote.</p>
           </div>
         </li>
       </ul>
@@ -863,7 +913,7 @@
   <div class="wrap">
     <div class="sec-head center">
       <h2>20+ Gutter Colors</h2>
-      <p class="intro">Baked-on aluminum finishes to match any roof, trim or siding package. A sample of what&rsquo;s available &mdash; tell us your color and we&rsquo;ll confirm stock.</p>
+      <p class="intro">These 18 sample colors are approximate. Send the finish name or a photo of the trim. We’ll confirm the closest available color and matching parts.</p>
     </div>
     <div class="color-grid">
       <div class="swatch"><div class="chip" style="background:#f3f1ea;"></div><div class="nm">White</div></div>
@@ -941,7 +991,7 @@
   <div class="wrap">
     <div class="sec-head center">
       <h2>Gutter ordering questions</h2>
-      <p class="intro">Quick answers for contractors, roofers, siding companies, and homeowners planning a cut-and-drop gutter order.</p>
+      <p class="intro">Check what Alpha supplies, where the truck goes and what your crew handles.</p>
     </div>
     <div class="faq-grid">
       <div class="faq-item">
@@ -950,15 +1000,39 @@
       </div>
       <div class="faq-item">
         <h3>How fast can Alpha deliver seamless gutter?</h3>
-        <p>Same-day and next-day delivery depend on the route and available materials. Call or text early with the profile, color, lengths, job town, and timeline so Alpha can confirm pricing and delivery.</p>
+        <p>Call or text before noon to request same-day delivery. Availability depends on distance, the truck schedule and stock. Next-day delivery is standard. Confirm the drop window before scheduling your crew.</p>
       </div>
       <div class="faq-item">
         <h3>What gutter sizes and materials are available?</h3>
-        <p>Alpha fabricates 5-inch and 6-inch K-style seamless aluminum gutter, plus downspouts, elbows, miters, end caps, outlets, hangers, and leaf protection.</p>
+        <p>Alpha uses .032-inch aluminum for both 5″ and 6″ K-style seamless gutters in every aluminum color. Ask separately about copper and specialty finishes.</p>
       </div>
       <div class="faq-item">
         <h3>What areas does Alpha Seamless Gutter serve?</h3>
         <p>Alpha serves Southcoast Massachusetts, Metro West, and Greater Boston from its New Bedford base. If your town is nearby, call or text to confirm coverage.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How long can a seamless gutter run be?</h3>
+        <p>Alpha can fabricate very long runs if there’s enough clear space behind the truck. Call or text 508-496-5173 with your longest run and job location so we can confirm availability.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What should I send for a gutter quote?</h3>
+        <p>Include the job town and ZIP, delivery deadline, size, color, length of each run and counts for matching parts. Tell us where the truck can park.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can you match an existing gutter color?</h3>
+        <p>Text the finish name or a photo in daylight. We can check the closest available finish and matching parts. Confirm the physical color before ordering.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I order 5″ or 6″ K-style gutter?</h3>
+        <p>The 6″ profile has a wider channel. Ask your installer to check roof area, pitch and downspout layout. For a partial replacement, match the existing profile.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I order in Portuguese or Spanish?</h3>
+        <p>Yes. Call or text 508-496-5173 in English, Portuguese or Spanish.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I order gutters for my own installer?</h3>
+        <p>Yes. Homeowners can order materials directly. Have your installer confirm the measurements, profile and parts list before fabrication. Your installer handles the work on the house.</p>
       </div>
     </div>
   </div>
@@ -971,7 +1045,7 @@
       <div class="contact-block">
         <div class="sec-head">
           <h2>Request A Quote</h2>
-          <p class="intro" style="color:var(--on-dark-soft);">For a rush order, call with the job town and your longest run. For an estimate, send your run sheet with the quote form.</p>
+          <p class="intro" style="color:var(--on-dark-soft);">For the fastest answer, call or text your run sheet. For a same-day request, contact us before noon with your job location and longest run.</p>
         </div>
         <div class="cline">
           <div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
@@ -1016,7 +1090,7 @@
 
       <div class="form-card">
         <h3>Gutter order details</h3>
-        <p class="fsub">Tell us about the job &mdash; we&rsquo;ll reply with pricing and a delivery time. We speak English, Portuguese and Spanish.</p>
+        <p class="fsub">Only your name and phone are required. Add the job details you have.</p>
         <!-- Form delivery and error handling live in /site-forms.js (Formspree). -->
         <form id="qform" data-quote-form="homepage quote form" action="https://formspree.io/f/mwvzegaj" method="POST">
           <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1051,14 +1125,34 @@
               </select>
             </div>
             <div class="field">
-              <label for="f-town">Job Town</label>
-              <input type="text" id="f-town" name="job_town" placeholder="Town or city" autocomplete="address-level2">
+              <label for="f-town">Job town and ZIP</label>
+              <input type="text" id="f-town" name="job_town" placeholder="Town and ZIP" autocomplete="address-level2">
             </div>
           </div>
-          <div class="field">
-            <label for="f-details">Run lengths, color, parts &amp; timing</label>
-            <textarea id="f-details" name="details" placeholder="Example: two 30 ft runs in white, four end caps, two outlets. Needed Tuesday by 2 pm."></textarea>
+          <div class="frow">
+            <div class="field"><label for="f-finish">Gutter color</label><input type="text" id="f-finish" name="finish" placeholder="Finish or color"></div>
+            <div class="field"><label for="f-needed">Date and time needed</label><input type="text" id="f-needed" name="needed" placeholder="Tuesday by 2 pm"></div>
           </div>
+          <div class="field">
+            <label for="f-details">Each run length and job notes</label>
+            <textarea id="f-details" name="details" placeholder="Front 32 ft, back 28 ft. Open driveway behind the truck."></textarea>
+          </div>
+          <details class="run-options">
+            <summary>Parts, delivery and reply preferences</summary>
+          <div class="frow">
+            <div class="field"><label for="f-buyer">Ordering as</label><select id="f-buyer" name="buyer"><option value="">Choose if known</option><option>Contractor</option><option>Homeowner</option><option>Property manager</option><option>Other</option></select></div>
+            <div class="field"><label for="f-reply">Preferred reply</label><select id="f-reply" name="reply"><option value="">Choose if known</option><option>Call</option><option>Text</option></select></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label for="f-speed">Delivery request</label><select id="f-speed" name="speed"><option value="">Choose if known</option><option>Same day</option><option>Next day</option><option>Flexible</option></select></div>
+            <div class="field"><label for="f-protection">Leaf protection</label><select id="f-protection" name="protection"><option value="">Choose if known</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label for="f-downspouts">Downspouts</label><input type="text" id="f-downspouts" name="downspouts" placeholder="Size, length and count"></div>
+            <div class="field"><label for="f-corners">Elbows and miters</label><input type="text" id="f-corners" name="corners" placeholder="Types and counts"></div>
+          </div>
+<div class="field"><label for="f-hardware">End caps, outlets and hangers</label><input type="text" id="f-hardware" name="hardware" placeholder="Counts for each part"></div>
+          </details>
           <button class="btn btn-orange btn-lg" id="f-submit" type="submit">Send Quote Request</button>
           <p class="form-note">We typically respond the same business day.</p>
           <div class="form-err" role="alert"></div>
@@ -1110,7 +1204,7 @@
     <div class="foot-bar">
       <div>&copy; <span id="yr"></span> Alpha Seamless Gutter, LLC. All rights reserved.</div>
       <div class="credentials">
-        <span>Licensed &amp; Insured</span>
+        <span>Materials only</span>
         <span>Materials Supplier &mdash; No Installation</span>
       </div>
     </div>

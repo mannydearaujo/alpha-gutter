@@ -90,7 +90,10 @@
       const data = { Name: name, Phone: phone };
       const optional = {
         Company: "company", "Gutter Size": "gutter_size",
-        "Job Town": "job_town", "Job Details": "details"
+        "Job Town": "job_town", "Job Details": "details",
+        "Gutter Color": "finish", "Needed By": "needed", "Ordering As": "buyer",
+        "Preferred Reply": "reply", "Delivery Request": "speed", "Leaf Protection": "protection",
+        Downspouts: "downspouts", "Elbows and Miters": "corners", "End Caps, Outlets and Hangers": "hardware"
       };
       Object.keys(optional).forEach(key => {
         if (form.elements[optional[key]]) data[key] = value(optional[key]) || "—";
@@ -112,7 +115,7 @@
         track("quote_request_error", label, { error_reason: reason });
         if (btn) { btn.disabled = false; btn.textContent = btnText; }
         const lines = ["Quote request from " + name];
-        ["Job Town", "Gutter Size", "Job Details"].forEach(key => {
+        Object.keys(optional).forEach(key => {
           if (data[key] && data[key] !== "—") lines.push(key + ": " + data[key]);
         });
         const call = document.createElement("a");
