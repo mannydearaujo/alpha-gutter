@@ -11,7 +11,7 @@ content; when you change one, change the other.
   Greater Boston.
 
 ## Stack and deploy
-- Plain static HTML, no build step, no `package.json`. Styles are inline in each page.
+- Plain static HTML, no build step, no `package.json`. Base styles are inline. The 19 active pages share /site-layout.css for layout and interaction styles.
 - Hosted on **GitHub Pages** from `main` (`CNAME` = alphagutterco.com). A push to `main` is a live
   deploy, so work on a branch and get Manny's approval before merging.
 - GitHub Pages serves every page at a clean URL and at `.html`. The clean URL is canonical;
@@ -53,8 +53,7 @@ content; when you change one, change the other.
 - Schema: no self-published `aggregateRating` on LocalBusiness markup (removed 2026-11; Google does
   not show stars for it and it risks a review-spam flag). Visible FAQ text must match FAQPage schema.
 - Google Business Profile: https://share.google/JFSDFZNBX3WYAZYqX (in schema `sameAs` and the review links). Review
-  form: https://g.page/r/CWUBYzPV0YZmEBM/review. The "5.0 from 15 Google reviews" text is typed by hand (checked
-  2026-11-13); recheck the profile before changing it.
+  form: https://g.page/r/CWUBYzPV0YZmEBM/review. Link directly to Google reviews. Recheck the profile before adding a numeric rating or count.
 - Alpha takes calls in English, Portuguese and Spanish; pages say so in one line (no translated pages).
 - No fake reviews, no ranking promises, no doorway pages: a town page ships only with real,
   town-specific detail.

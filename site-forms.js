@@ -57,14 +57,17 @@
       if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
     };
 
-    form.addEventListener("focusin", () => {
+    const markStarted = () => {
       if (started) return;
       started = true;
       track("quote_form_start", label);
-    });
+    };
+    form.addEventListener("focusin", markStarted);
 
     form.addEventListener("submit", event => {
       event.preventDefault();
+      if (btn && btn.disabled) return;
+      markStarted();
       clearErrors();
 
       const name = value("name");
@@ -73,6 +76,11 @@
       if (!name) { showError(["Add your name so we know who to ask for."], "name"); return; }
       if (phone.replace(/\D/g, "").length < 10) {
         showError(["Add a phone number with area code so we can call or text you back."], "phone");
+        return;
+      }
+
+      if (email && !form.elements.email.validity.valid) {
+        showError(["Check your email address or leave it blank for a phone reply."], "email");
         return;
       }
 
@@ -117,16 +125,23 @@
         text.textContent = "text us these details";
         text.setAttribute("data-track", "sms_tap");
         text.setAttribute("data-track-label", label + " error text");
-        showError(["That did not send. Your details are still here: try again, ", call, " or ", text, "."]);
+        const message = reason === "timeout"
+          ? "We couldn’t confirm receipt. Before sending again, "
+          : "That did not send. Try again, ";
+        showError([message, call, " or ", text, "."]);
       };
 
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 20000);
       fetch(ENDPOINT, {
+        signal: controller.signal,
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify(data)
       })
         .then(response => { if (response.ok) sent(); else failed("http_" + response.status); })
-        .catch(() => failed("network"));
+        .catch(error => failed(error.name === "AbortError" ? "timeout" : "network"))
+        .finally(() => clearTimeout(timeout));
     });
   });
 })();
