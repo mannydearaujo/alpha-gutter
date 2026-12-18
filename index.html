@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script defer src="/site-tracking.js"></script>
-<script defer src="/site-forms.js"></script>
+<script defer src="/site-forms.js?v=3"></script>
 <title>Cut &amp; Drop Seamless Gutter Supply in MA | Alpha Gutter</title>
-<meta name="description" content="We cut 5″ and 6″ K-style aluminum gutter at your job site. Call or text 508-496-5173 to check delivery in Eastern Massachusetts. Your crew installs.">
+<meta name="description" content="Seamless gutter supply for Eastern MA contractors. Build a run sheet for 5″ or 6″ K-style gutters cut on site. Call 508-496-5173 to check delivery.">
 <meta name="theme-color" content="#272b33">
 <meta name="google-site-verification" content="JgWPTZd_EKuGruS2mIb0hbm2Wa_rUHwO1otYA9pNj7k" />
 <link rel="canonical" href="https://alphagutterco.com/">
 <meta property="og:title" content="Cut &amp; Drop Seamless Gutter Supply in MA | Alpha Gutter">
-<meta property="og:description" content="We cut 5″ and 6″ K-style aluminum gutter at your job site. Call or text 508-496-5173 to check delivery in Eastern Massachusetts. Your crew installs.">
+<meta property="og:description" content="Seamless gutter supply for Eastern MA contractors. Build a run sheet for 5″ or 6″ K-style gutters cut on site. Call 508-496-5173 to check delivery.">
 <meta property="og:type" content="website">
 <meta name="twitter:image" content="https://alphagutterco.com/assets/share-1200x630.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -589,6 +589,8 @@
   .field [aria-invalid="true"]{border-color:#b3261e;}
 </style>
 <link rel="stylesheet" href="/site-layout.css">
+<link rel="stylesheet" href="/run-sheet.css">
+<script defer src="/run-sheet.js"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -645,7 +647,7 @@
           <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="home hero phone">Call 508-496-5173</a>
           <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="home hero text">Text my run sheet</a>
         </div>
-      <div class="hero-links"><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="home reviews"><span aria-hidden="true" style="color:#ffbf47;margin-right:.3em">★</span>5.0 · 15 Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="hero quote">Request a quote</a></div>
+      <div class="hero-links"><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="home reviews"><span aria-hidden="true" style="color:#ffbf47;margin-right:.3em">★</span>5.0 · 15 Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="hero quote">Request a quote</a><a href="#run-sheet">Build a run sheet</a></div>
     </div>
     <!-- HERO PHOTO — the Alpha Seamless Gutter truck -->
     <div class="truck">
@@ -676,13 +678,53 @@
 <section class="run-sheet" id="run-sheet">
   <div class="wrap">
     <div>
-      <h2>How should I list my gutter lengths?</h2>
-      <p>Total footage helps us estimate the price. For fabrication, list each run separately. For example, 32 ft across the front and 28 ft across the back add up to 60 ft.</p>
+      <h2>Build your gutter run sheet</h2>
+      <p>List each piece in feet and inches. Use quantity for matching lengths.</p>
+      <div class="rs-example" id="rs-example">
+      <h3>Example · 60 ft total</h3>
       <div class="run-lengths" aria-hidden="true">
         <div>Front <span></span>32 ft</div>
         <div>Back <span></span>28 ft</div>
       </div>
-      <a href="/same-day-gutter-delivery">Check same-day delivery details</a>
+      <p>The longest piece here is 32 ft. Check for a clear path behind the truck so we can form it in one piece.</p>
+      </div>
+      <div id="rs-help">
+      <p>Leave room behind the truck for your longest piece. Call or text <a href="tel:+15084965173" data-track-label="run sheet phone">508-496-5173</a> with that length and your job location to confirm availability.</p>
+      <a href="/same-day-gutter-delivery">Check same-day and Saturday delivery</a>
+      </div>
+    </div>
+    <div id="rs" hidden>
+      <div class="rs-grid rs-labels" aria-hidden="true"><span>Location</span><span>Qty</span><span>Feet</span><span>Inches</span></div>
+      <div id="rs-rows"></div>
+      <template id="rs-line">
+        <div class="rs-grid rs-row">
+          <input aria-label="Location" maxlength="48" autocomplete="off">
+          <input aria-label="Quantity" inputmode="numeric" value="1">
+          <input aria-label="Feet" inputmode="numeric" placeholder="0">
+          <input aria-label="Inches" inputmode="numeric" placeholder="0">
+          <button type="button" aria-label="Remove run"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h16M6 5V2h6v3M3 5l1 13h10l1-13M7 8v7m4-7v7"/></svg></button>
+        </div>
+      </template>
+      <button type="button" id="rs-add">+ Add run</button>
+      <div class="rs-totals" aria-live="polite" aria-atomic="true">
+        <div>Total length<strong id="rs-total"></strong></div>
+        <div>Pieces<strong id="rs-count"></strong></div>
+        <div>Longest run<strong id="rs-long"></strong></div>
+      </div>
+      <details id="rs-options">
+        <summary>Job details and parts <span>(optional)</span></summary>
+        <div id="rs-fields"></div>
+      </details>
+      <div id="rs-status" role="status"></div>
+      <textarea id="rs-manual" rows="6" aria-label="Copy run sheet manually" readonly hidden></textarea>
+      <div class="rs-actions">
+        <button type="button" class="btn btn-orange" id="rs-quote">Add to quote</button>
+        <button type="button" class="btn" id="rs-text">Text Alpha</button>
+      </div>
+      <div class="rs-tools">
+        <button type="button" id="rs-copy">Copy list</button>
+        <button type="button" id="rs-print">Print sheet</button>
+      </div>
     </div>
     <div class="example">
       <h3>Example gutter order</h3>
@@ -757,7 +799,7 @@
       <li class="step">
         <span class="sn" aria-hidden="true">01</span>
         <h3>Send your run sheet</h3>
-        <p>List each length, profile, color and part count. Include the job town and when you need the order.</p>
+        <p><a href="#run-sheet">Build a run sheet</a> with each length, profile, color and part count. Include the job town and when you need the order.</p>
       </li>
       <li class="step">
         <span class="sn" aria-hidden="true">02</span>
@@ -1134,7 +1176,13 @@
             <div class="field"><label for="f-needed">Date and time needed</label><input type="text" id="f-needed" name="needed" placeholder="Tuesday by 2 pm"></div>
           </div>
           <div class="field">
-            <label for="f-details">Each run length and job notes</label>
+            <div id="rs-attached" hidden>
+              <strong>Attached run sheet</strong>
+              <pre></pre>
+              <a href="#run-sheet">Edit runs</a>
+              <button type="button" id="rs-remove">Detach sheet</button>
+            </div>
+            <label for="f-details"><span>Each run length and job notes</span><span>Job notes</span></label>
             <textarea id="f-details" name="details" placeholder="Front 32 ft, back 28 ft. Open driveway behind the truck."></textarea>
           </div>
           <details class="run-options">

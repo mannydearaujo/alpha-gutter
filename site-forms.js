@@ -98,6 +98,8 @@
       Object.keys(optional).forEach(key => {
         if (form.elements[optional[key]]) data[key] = value(optional[key]) || "—";
       });
+      const sheet = form.querySelector("#rs-attached:not([hidden]) pre");
+      if (sheet) data["Job Details"] = [sheet.textContent, value("details")].filter(Boolean).join("\n\n");
       if (email) data.email = email;
       data.Page = window.location.pathname;
       data.Source = source;
