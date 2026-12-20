@@ -107,6 +107,8 @@
   function validSheet() {
     const {text, error} = update();
     if (!error) return text;
+    const runPanel = sheet.closest('[data-panel]');
+    if (runPanel) runPanel.hidden = false;
     error.input.focus();
     status.textContent = error.message;
   }
@@ -119,6 +121,11 @@
   sheet.addEventListener('input', update);
   id('rs-quote').onclick = () => {
     if (!validSheet()) return;
+    const panel = quote.closest('[data-panel]');
+    if (panel) {
+      panel.hidden = false;
+      panel.opener = id('rs-quote');
+    }
     attached.hidden = false;
     if (id('f-speed').value || fields.slice(5).some(key => id('f-' + key).value)) {
       quote.querySelector('.run-options').open = true;

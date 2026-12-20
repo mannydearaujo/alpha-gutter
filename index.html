@@ -576,6 +576,7 @@
 <link rel="stylesheet" href="/site-layout.css">
 <link rel="stylesheet" href="/run-sheet.css">
 <link rel="stylesheet" href="/home-intro.css">
+<link rel="stylesheet" href="/home-layout.css">
 <script defer src="/run-sheet.js"></script>
 </head>
 <body class="home">
@@ -629,7 +630,7 @@
   </a>
 </div>
 
-<section class="run-sheet" id="run-sheet">
+<section class="run-sheet" id="run-sheet" data-panel>
   <div class="wrap">
     <div>
       <h2>Build your gutter run sheet</h2>
@@ -693,24 +694,18 @@
   </div>
 </section>
 
-<!-- ============ SERVICES ============ -->
-<section id="reviews" aria-label="Customer reviews on Google">
+<section id="services" class="catalog">
   <div class="wrap">
-    <figure>
-      <blockquote>“Always on time with deliveries and scheduling, very professional, and the gutter quality is excellent.”</blockquote>
-      <figcaption>MW Roofing &amp; Carpentry</figcaption>
-    </figure>
-    <figure>
-      <blockquote>“Excellent prices and materials, very good communication, and delivery at the promised time—I recommend them.”</blockquote>
-      <figcaption>Rodrigo M.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
+    <div class="legend">01 &nbsp;/&nbsp; Materials <a href="#supply-list">View all products</a></div>
+    <h2>What we supply</h2>
+    <div class="products">
+      <a href="/5-and-6-inch-k-style-seamless-gutter"><img src="assets/supply-gutter.webp" alt="" width="720" height="720" loading="lazy">K-style gutters</a>
+      <a href="#downspouts"><img src="assets/supply-downspouts.webp" alt="" width="720" height="720" loading="lazy">Downspouts</a>
+      <a href="/gutter-colors-and-accessories"><img src="assets/supply-accessories.webp" alt="" width="720" height="720" loading="lazy">Accessories</a>
+    </div>
+    <div id="supply-list" data-panel>
     <div class="sec-head">
-      <h2>What we supply</h2>
+      <h2>Materials and sizes</h2>
       <p class="intro">Alpha uses .032-inch aluminum for both 5″ and 6″ K-style seamless gutters in every aluminum color.</p>
     </div>
     <div class="svc-grid">
@@ -723,7 +718,7 @@
       <div class="svc-card">
         <svg aria-hidden="true" width="40" height="40" viewBox="0 0 44 44"><path d="M7 5h20l8 4v28l-8 4H7zM7 5l7 4h21M14 9v32m5-27v22m5-22v22m5-22v20"/></svg>
         <div class="spec">2&times;3 &amp; 3&times;4 &middot; Cut to Order</div>
-        <h3>Downspouts</h3>
+        <h3 id="downspouts" tabindex="-1">Downspouts</h3>
         <p>List the size and length of each downspout and the finish you want to match.</p>
       </div>
       <div class="svc-card">
@@ -752,11 +747,62 @@
       </div>
     </div>
     <p class="section-detail"><a href="/5-and-6-inch-k-style-seamless-gutter">Compare 5&quot; and 6&quot; K-style gutter</a> <a href="/gutter-colors-and-accessories">Colors and accessories</a></p>
+    </div>
+    <a class="finishes" href="#colors">
+      <strong>20+ finishes</strong>
+      <span aria-hidden="true"><i style="background:#f3f1ea" title="White"></i><i style="background:#e7ddc5" title="Almond"></i><i style="background:#d8c7a3" title="Sandstone"></i><i style="background:#6b5740" title="Musket Brown"></i><i style="background:#c6c8c6" title="Pearl Gray"></i><i style="background:#8d9095" title="Tuxedo Gray"></i><i style="background:#4c4f53" title="Charcoal"></i><i style="background:#1c1c1e" title="Black"></i><i style="background:#2f3c2e" title="Hunter Green"></i><i style="background:#9a5a3f" title="Terra Cotta"></i></span>
+      <u>Explore colors</u>
+    </a>
+  </div>
+</section>
+<section id="colors" data-panel>
+  <div class="wrap">
+    <div class="sec-head center">
+      <h2>20+ Gutter Colors</h2>
+      <p class="intro">These 18 sample colors are approximate. Send the finish name or a photo of the trim. We’ll confirm the closest available color and matching parts.</p>
+    </div>
+    <div class="color-grid">
+      <div class="swatch"><div class="chip" style="background:#f3f1ea;"></div><div class="nm">White</div></div>
+      <div class="swatch"><div class="chip" style="background:#e7ddc5;"></div><div class="nm">Almond</div></div>
+      <div class="swatch"><div class="chip" style="background:#d8c7a3;"></div><div class="nm">Sandstone</div></div>
+      <div class="swatch"><div class="chip" style="background:#e9e3d2;"></div><div class="nm">Linen</div></div>
+      <div class="swatch"><div class="chip" style="background:#c9bb98;"></div><div class="nm">Wicker</div></div>
+      <div class="swatch"><div class="chip" style="background:#efe9d8;"></div><div class="nm">Ivory</div></div>
+      <div class="swatch"><div class="chip" style="background:#c6c8c6;"></div><div class="nm">Pearl Gray</div></div>
+      <div class="swatch"><div class="chip" style="background:#8d9095;"></div><div class="nm">Tuxedo Gray</div></div>
+      <div class="swatch"><div class="chip" style="background:#4c4f53;"></div><div class="nm">Charcoal</div></div>
+      <div class="swatch"><div class="chip" style="background:#5b636c;"></div><div class="nm">Slate</div></div>
+      <div class="swatch"><div class="chip" style="background:#1c1c1e;"></div><div class="nm">Black</div></div>
+      <div class="swatch"><div class="chip" style="background:#6b5740;"></div><div class="nm">Musket Brown</div></div>
+      <div class="swatch"><div class="chip" style="background:#3c2c20;"></div><div class="nm">Royal Brown</div></div>
+      <div class="swatch"><div class="chip" style="background:#7a6a4c;"></div><div class="nm">Buckskin</div></div>
+      <div class="swatch"><div class="chip" style="background:#4a3a2a;"></div><div class="nm">Bronze</div></div>
+      <div class="swatch"><div class="chip" style="background:#2f3c2e;"></div><div class="nm">Hunter Green</div></div>
+      <div class="swatch"><div class="chip" style="background:#9a5a3f;"></div><div class="nm">Terra Cotta</div></div>
+      <div class="swatch"><div class="chip" style="background:#b8442f;"></div><div class="nm">Brick Red</div></div>
+    </div>
+    <p class="color-note">Confirm the finish and matching parts before you order. <a href="/gutter-colors-and-accessories">Check colors and accessories</a></p>
   </div>
 </section>
 
-<!-- ============ PROCESS ============ -->
 <section id="process">
+  <div class="split">
+    <a class="truck-link" href="#work" aria-label="See Alpha’s fabrication photos">
+      <img src="assets/gallery-alpha-truck-work-960.webp" width="960" height="720" loading="lazy" alt="Alpha truck forming a seamless gutter on site"
+           srcset="assets/gallery-alpha-truck-work-560.webp 560w, assets/gallery-alpha-truck-work-816.webp 816w, assets/gallery-alpha-truck-work-960.webp 960w" sizes="(max-width: 760px) 100vw, 54vw">
+    </a>
+    <div class="instructions">
+      <div class="legend">02 &nbsp;/&nbsp; Process</div>
+      <h2><a href="#fabrication">How cut &amp;<br>drop works</a></h2>
+      <ol>
+        <li>Send your measurements</li>
+        <li>Confirm your delivery</li>
+        <li>We cut on site</li>
+      </ol>
+      <a class="signal" href="#run-sheet">Start a run sheet</a>
+    </div>
+  </div>
+  <section id="fabrication" data-panel>
   <div class="wrap">
     <div class="sec-head">
       <h2>How does cut &amp; drop work?</h2>
@@ -784,7 +830,7 @@
         <p>Check the labeled runs and matching parts against your order before hanging the gutter.</p>
       </li>
     </ol>
-    <div id="work">
+    <div id="work" tabindex="-1">
       <div class="gallery-carousel" role="region" aria-roledescription="carousel" aria-label="Alpha Seamless Gutter photo gallery">
         <div class="gallery-viewport">
           <div class="gallery-track">
@@ -851,9 +897,72 @@
 
   </div>
 </section>
+</section>
 
-<!-- ============ WHY / WHO ============ -->
-<section id="why">
+<section id="area">
+  <div class="coverage">
+    <img src="assets/neighborhood-1800.webp" srcset="assets/neighborhood-960.webp 960w, assets/neighborhood-1800.webp 1800w" sizes="100vw" width="1800" height="600" loading="lazy" alt="">
+    <div class="wrap">
+      <div class="legend">03 &nbsp;/&nbsp; Service area</div>
+      <h2>Eastern<br>Massachusetts</h2>
+      <p>Greater Boston &nbsp;/&nbsp; Metro West &nbsp;/&nbsp; SouthCoast &nbsp;/&nbsp; Route 24</p>
+      <a class="line-link" href="#towns">Check your town</a>
+    </div>
+  </div>
+  <section id="towns" data-panel>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Serving Eastern Massachusetts</h2>
+      <p class="intro">Find your job town below. For a site outside these towns, call with the ZIP code to check the route.</p>
+    </div>
+    <div class="area-grid">
+      <div class="area-col">
+        <h3>Southcoast MA</h3>
+        <div class="towns">
+          <a href="/seamless-gutters-new-bedford-ma">New Bedford</a>
+          <a href="/seamless-gutters-dartmouth-ma">Dartmouth</a>
+          <a href="/seamless-gutters-westport-ma">Westport</a>
+          <a href="/seamless-gutters-fall-river-ma">Fall River</a>
+          <a href="/seamless-gutters-taunton-ma">Taunton</a>
+        </div>
+      </div>
+      <div class="area-col">
+        <h3>Route 24 &amp; Metro West</h3>
+        <div class="towns">
+          <a href="/seamless-gutters-brockton-ma">Brockton</a>
+          <a href="/seamless-gutters-framingham-ma">Framingham</a>
+          <a href="/seamless-gutters-waltham-ma">Waltham</a>
+        </div>
+      </div>
+      <div class="area-col">
+        <h3>Greater Boston</h3>
+        <div class="towns">
+          <a href="/seamless-gutters-boston-ma">Boston</a>
+          <a href="/seamless-gutters-cambridge-ma">Cambridge</a>
+          <a href="/seamless-gutters-brookline-ma">Brookline</a>
+          <a href="/seamless-gutters-newton-ma">Newton</a>
+          <a href="/seamless-gutters-quincy-ma">Quincy</a>
+        </div>
+      </div>
+      <div class="area-note">
+        <p>Town missing? Call with your ZIP to check the route.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="service area confirm call">Call To Confirm &#9742;</a>
+          <a class="btn btn-ghost" href="/service-area">View service area</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+
+<nav class="resources" aria-label="Contractor resources">
+  <a href="#work">Our work</a>
+  <a href="#why">Who we supply</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#faq">FAQs</a>
+</nav>
+<section id="why" data-panel>
   <div class="wrap">
     <div class="sec-head">
       <h2>Gutter supply for working crews</h2>
@@ -916,87 +1025,19 @@
     </div>
   </div>
 </section>
-
-<!-- ============ COLORS ============ -->
-<section id="colors">
+<section id="reviews" aria-label="Customer reviews on Google" data-panel>
   <div class="wrap">
-    <div class="sec-head center">
-      <h2>20+ Gutter Colors</h2>
-      <p class="intro">These 18 sample colors are approximate. Send the finish name or a photo of the trim. We’ll confirm the closest available color and matching parts.</p>
-    </div>
-    <div class="color-grid">
-      <div class="swatch"><div class="chip" style="background:#f3f1ea;"></div><div class="nm">White</div></div>
-      <div class="swatch"><div class="chip" style="background:#e7ddc5;"></div><div class="nm">Almond</div></div>
-      <div class="swatch"><div class="chip" style="background:#d8c7a3;"></div><div class="nm">Sandstone</div></div>
-      <div class="swatch"><div class="chip" style="background:#e9e3d2;"></div><div class="nm">Linen</div></div>
-      <div class="swatch"><div class="chip" style="background:#c9bb98;"></div><div class="nm">Wicker</div></div>
-      <div class="swatch"><div class="chip" style="background:#efe9d8;"></div><div class="nm">Ivory</div></div>
-      <div class="swatch"><div class="chip" style="background:#c6c8c6;"></div><div class="nm">Pearl Gray</div></div>
-      <div class="swatch"><div class="chip" style="background:#8d9095;"></div><div class="nm">Tuxedo Gray</div></div>
-      <div class="swatch"><div class="chip" style="background:#4c4f53;"></div><div class="nm">Charcoal</div></div>
-      <div class="swatch"><div class="chip" style="background:#5b636c;"></div><div class="nm">Slate</div></div>
-      <div class="swatch"><div class="chip" style="background:#1c1c1e;"></div><div class="nm">Black</div></div>
-      <div class="swatch"><div class="chip" style="background:#6b5740;"></div><div class="nm">Musket Brown</div></div>
-      <div class="swatch"><div class="chip" style="background:#3c2c20;"></div><div class="nm">Royal Brown</div></div>
-      <div class="swatch"><div class="chip" style="background:#7a6a4c;"></div><div class="nm">Buckskin</div></div>
-      <div class="swatch"><div class="chip" style="background:#4a3a2a;"></div><div class="nm">Bronze</div></div>
-      <div class="swatch"><div class="chip" style="background:#2f3c2e;"></div><div class="nm">Hunter Green</div></div>
-      <div class="swatch"><div class="chip" style="background:#9a5a3f;"></div><div class="nm">Terra Cotta</div></div>
-      <div class="swatch"><div class="chip" style="background:#b8442f;"></div><div class="nm">Brick Red</div></div>
-    </div>
-    <p class="color-note">Confirm the finish and matching parts before you order. <a href="/gutter-colors-and-accessories">Check colors and accessories</a></p>
+    <figure>
+      <blockquote>“Always on time with deliveries and scheduling, very professional, and the gutter quality is excellent.”</blockquote>
+      <figcaption>MW Roofing &amp; Carpentry</figcaption>
+    </figure>
+    <figure>
+      <blockquote>“Excellent prices and materials, very good communication, and delivery at the promised time—I recommend them.”</blockquote>
+      <figcaption>Rodrigo M.</figcaption>
+    </figure>
   </div>
 </section>
-
-<!-- ============ SERVICE AREA ============ -->
-<section id="area">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Serving Eastern Massachusetts</h2>
-      <p class="intro">Find your job town below. For a site outside these towns, call with the ZIP code to check the route.</p>
-    </div>
-    <div class="area-grid">
-      <div class="area-col">
-        <h3>Southcoast MA</h3>
-        <div class="towns">
-          <a href="/seamless-gutters-new-bedford-ma">New Bedford</a>
-          <a href="/seamless-gutters-dartmouth-ma">Dartmouth</a>
-          <a href="/seamless-gutters-westport-ma">Westport</a>
-          <a href="/seamless-gutters-fall-river-ma">Fall River</a>
-          <a href="/seamless-gutters-taunton-ma">Taunton</a>
-        </div>
-      </div>
-      <div class="area-col">
-        <h3>Route 24 &amp; Metro West</h3>
-        <div class="towns">
-          <a href="/seamless-gutters-brockton-ma">Brockton</a>
-          <a href="/seamless-gutters-framingham-ma">Framingham</a>
-          <a href="/seamless-gutters-waltham-ma">Waltham</a>
-        </div>
-      </div>
-      <div class="area-col">
-        <h3>Greater Boston</h3>
-        <div class="towns">
-          <a href="/seamless-gutters-boston-ma">Boston</a>
-          <a href="/seamless-gutters-cambridge-ma">Cambridge</a>
-          <a href="/seamless-gutters-brookline-ma">Brookline</a>
-          <a href="/seamless-gutters-newton-ma">Newton</a>
-          <a href="/seamless-gutters-quincy-ma">Quincy</a>
-        </div>
-      </div>
-      <div class="area-note">
-        <p>Town missing? Call with your ZIP to check the route.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="service area confirm call">Call To Confirm &#9742;</a>
-          <a class="btn btn-ghost" href="/service-area">View service area</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FAQ ============ -->
-<section id="faq">
+<section id="faq" data-panel>
   <div class="wrap">
     <div class="sec-head center">
       <h2>Gutter ordering questions</h2>
@@ -1046,9 +1087,13 @@
     </div>
   </div>
 </section>
-
-<!-- ============ QUOTE / CONTACT ============ -->
-<section id="quote">
+<div class="closing">
+  <div class="wrap">
+    <h2>Ready for a quote?</h2>
+    <a class="signal" href="#quote" data-track="quote_request_click" data-track-label="homepage quote band">Get a quote</a>
+  </div>
+</div>
+<section id="quote" data-panel>
   <div class="wrap">
     <div class="quote-grid">
       <div class="contact-block">
@@ -1177,51 +1222,33 @@
     </div>
   </div>
 </section>
-
 </main>
 
-<!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="logo">
-          <span class="alpha">ALPHA</span>
-          <span class="sub">SEAMLESS GUTTER LLC</span>
-        </div>
-        <p class="fdesc">Custom-length seamless gutter fabrication &mdash; cut, dropped and delivered same-day or next-day across Southcoast MA, Metro West and Boston.</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a></li>
-          <li><a href="/5-and-6-inch-k-style-seamless-gutter">5&Prime; &amp; 6&Prime; K-Style Gutter</a></li>
-          <li><a href="/same-day-gutter-delivery">Same-Day Delivery</a></li>
-          <li><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a></li>
-          <li><a href="/service-area">Service Area</a></li>
-          <li><a href="#work">Our Work</a></li>
-          <li><a href="#quote">Get a Quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="tel:+15084965173">508-496-5173</a></li>
-          <li><a href="mailto:info@alphagutterco.com">info@alphagutterco.com</a></li>
-          <li>New Bedford, MA</li>
-          <li>Mon&ndash;Fri 7am&ndash;5pm</li>
-          <li>Sat 7am&ndash;2pm</li>
-          <li>English &middot; Portugu&ecirc;s &middot; Espa&ntilde;ol</li>
-          <li><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="home footer reviews">Google reviews</a> &middot; <a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="home footer leave review">Leave a review</a></li>
-        </ul>
-      </div>
+    <div class="contact-row">
+    <a href="#top" class="logo" aria-label="Alpha Seamless Gutter, LLC">
+      <span class="alpha">ALPHA</span>
+      <span class="sub">SEAMLESS GUTTER LLC</span>
+    </a>
+      <a href="tel:+15084965173">508-496-5173</a>
+      <a href="mailto:info@alphagutterco.com">info@alphagutterco.com</a>
+      <span>English · Português · Español</span>
+      <a href="#top">Back to top ↑</a>
     </div>
-    <div class="foot-bar">
-      <div>&copy; <span id="yr"></span> Alpha Seamless Gutter, LLC. All rights reserved.</div>
-      <div class="credentials">
-        <span>Materials only</span>
-        <span>Materials Supplier &mdash; No Installation</span>
-      </div>
+    <nav class="quick" aria-label="Footer">
+      <a href="#run-sheet">Run sheet</a>
+      <a href="/cut-and-drop-gutter-fabrication">Cut &amp; drop</a>
+      <a href="/5-and-6-inch-k-style-seamless-gutter">Compare sizes</a>
+      <a href="/same-day-gutter-delivery">Delivery</a>
+      <a href="/gutter-colors-and-accessories">Colors &amp; accessories</a>
+      <a href="/service-area">Service area</a>
+      <a href="#work">Our work</a>
+    </nav>
+    <div class="legal">
+      <span>© <span id="yr"></span> Alpha Seamless Gutter, LLC · New Bedford, MA</span>
+      <span>Mon–Fri 7am–5pm · Sat 7am–2pm</span>
+      <a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="home footer reviews">Google reviews</a> &middot; <a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="home footer leave review">Leave a review</a>
     </div>
   </div>
 </footer>
@@ -1235,6 +1262,43 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Keep every section readable if scripts are unavailable.
+  document.querySelectorAll('[data-panel]').forEach(function(panel) {
+    panel.hidden = true;
+    panel.tabIndex = -1;
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'close-panel';
+    close.textContent = 'Close ×';
+    close.onclick = function() {
+      panel.hidden = true;
+      if (panel.contains(document.getElementById(location.hash.slice(1)))) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      if (panel.opener) panel.opener.focus();
+      else document.querySelector('header .logo').focus();
+    };
+    panel.prepend(close);
+  });
+
+  function reveal(hash, opener) {
+    var target = document.getElementById(hash.slice(1));
+    var panel = target && target.closest('[data-panel]');
+    if (!panel) return;
+    panel.hidden = false;
+    if (opener) panel.opener = opener;
+    target.focus({preventScroll: true});
+    target.scrollIntoView({block: 'start'});
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+    link.addEventListener('click', function(event) {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) reveal(link.hash, link);
+    });
+  });
+  window.addEventListener('hashchange', function() { reveal(location.hash); });
+  window.addEventListener('load', function() { reveal(location.hash); });
+  reveal(location.hash);
 
   var burger = document.getElementById('burger');
   var nav = document.getElementById('nav');
