@@ -45,7 +45,7 @@
   grid-template-columns: 1fr .72fr 1fr;
   background: var(--ink);
   color: #e1e3e6;
-  margin: 6px calc(-1 * var(--pad)) 0;
+  margin: 6px 0 0;
   padding: 16px 0;
   text-align: center;
 }
