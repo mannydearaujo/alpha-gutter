@@ -27,8 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   --orange:#c84c14;--orange-text:#f47f3f;--orange-dark:#9f360c;--ink:#272b33;--ink-2:#323742;
@@ -253,28 +252,33 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <link rel="stylesheet" href="/site-layout.css">
 <link rel="stylesheet" href="/order-options.css">
 <script defer src="/order-options.js"></script>
+<link rel="stylesheet" href="/home-intro.css">
+<link rel="stylesheet" href="/service-layout.css">
+<script defer src="/service-nav.js"></script>
 </head>
-<body>
+<body class="service finishes" id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="topbar">
+<header>
   <div class="wrap">
-    <span>Materials only ◆ On-site fabrication ◆ Same-day &amp; next-day delivery</span>
-    <span><a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="colors topbar email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="colors topbar phone">508-496-5173</a></span>
-  </div>
-</div>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="https://alphagutterco.com"><span>Alpha</span> Seamless Gutter</a>
-    <nav>
-      <a class="navlink" href="https://alphagutterco.com/#services">Services</a>
-      <a class="navlink" href="https://alphagutterco.com/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
-      <a class="navlink" href="https://alphagutterco.com/gutter-colors-and-accessories">Colors</a>
-      <a class="navlink" href="https://alphagutterco.com/service-area">Service Area</a>
-      <div class="header-buttons">
+    <a href="/" class="logo" aria-label="Alpha Seamless Gutter, LLC">
+      <span class="alpha">ALPHA</span>
+      <span class="sub">SEAMLESS GUTTER LLC</span>
+    </a>
+    <a class="signal header-quote small" href="#quote" data-track="quote_request_click" data-track-label="colors nav quote">Get a Quote</a>
+    <button class="hamburger" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a class="navlink" href="/#services">Products</a>
+      <a class="navlink" href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
+      <a class="navlink" aria-current="page" href="/gutter-colors-and-accessories">Colors</a>
+      <a class="navlink" href="/service-area">Service Area</a>
+      <div class="nav-cta">
         <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="colors nav call">Call Now</a>
-        <a class="btn btn-orange" href="#quote" data-track="quote_request_click" data-track-label="colors nav quote">Get a Quote</a>
+        <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="colors nav text">Text my run sheet</a>
       </div>
     </nav>
+    <a class="signal header-quote" href="#quote" data-track="quote_request_click" data-track-label="colors nav quote">Get a Quote</a>
   </div>
 </header>
 
@@ -283,16 +287,17 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="page-hero">
   <div class="wrap">
     <div class="supply-copy">
-        <h1>Gutter Colors &amp; Accessories</h1>
+        <div class="eyeline">Materials</div>
+        <h1>Gutter colors <span>&amp; accessories</span></h1>
         <p class="lead">Choose from 20+ aluminum gutter finishes. We supply matching downspouts, elbows, outlets and other parts for your job in Eastern Massachusetts. Check stock before scheduling the drop.</p>
         <p class="route">Call or text before noon for same-day requests. We’ll confirm the route and stock.</p>
         <div class="order-actions">
-          <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="gutter-colors-and-accessories hero phone">Call 508-496-5173</a>
-          <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="gutter-colors-and-accessories hero text">Text my run sheet</a>
+          <a class="btn btn-orange" href="#finishes">Choose a finish</a>
+          <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="gutter-colors-and-accessories hero phone">Call 508-496-5173</a>
         </div>
-        <div class="hero-links"><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="gutter-colors-and-accessories reviews">Read Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="gutter-colors-and-accessories quote">Request a quote</a></div>
+        <div class="hero-links"><a href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="gutter-colors-and-accessories hero text">Text runs</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="gutter-colors-and-accessories reviews">Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="gutter-colors-and-accessories quote">Get a quote</a></div>
     </div>
-    <figure class="page-photo"><img src="/assets/gallery-finished-roofline-720.webp" srcset="/assets/gallery-finished-roofline-480.webp 480w, /assets/gallery-finished-roofline-720.webp 720w" sizes="(max-width: 760px) 100vw, 460px" alt="Finished residential roofline with clean white seamless gutters" width="720" height="540" fetchpriority="high" decoding="async"></figure>
+    <figure class="service-photo"><img src="/assets/roofline-1536.webp" srcset="/assets/roofline-768.webp 768w, /assets/roofline-1080.webp 1080w, /assets/roofline-1536.webp 1536w" sizes="(max-width: 1024px) 100vw, 51vw" width="1536" height="1024" alt="Black gutter and downspout against white siding" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -300,7 +305,8 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Gutter Colors &amp; Accessories</span></nav>
 
-    <div class="section">
+    <div class="section" id="finishes">
+      <div class="eyeline">01 &nbsp;/&nbsp; Finish samples</div>
       <h2>What gutter colors does Alpha offer?</h2>
       <div class="answer-block">Alpha uses .032-inch aluminum for both 5″ and 6″ K-style seamless gutters in every aluminum color. The 18 swatches below show a sample of our 20+ finishes. Check the color against a physical sample and confirm stock for your job.</div>
       <p>Use these swatches as a guide. For an exact match, compare a physical sample and confirm the downspouts and elbows separately.</p>
@@ -335,8 +341,13 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     </div>
 
     <div class="section">
+      <div class="eyeline">02 &nbsp;/&nbsp; Parts</div>
       <h2>What accessories can Alpha supply with the order?</h2>
       <div class="answer-block">Everything that finishes the run: downspouts in 2×3 and 3×4, elbows and miters, end caps, drop outlets, hidden hangers, screws and pipe bands, and gutter guard or leaf protection. It all comes cut and bundled to the same order, so your crew isn't making a second stop for parts.</div>
+      <div class="parts-photos">
+        <img src="/assets/supply-downspouts.webp" width="720" height="720" alt="Illustration of white downspout elbows" loading="lazy">
+        <img src="/assets/supply-accessories.webp" width="720" height="720" alt="Illustration of gutter hardware and fasteners" loading="lazy">
+      </div>
       <div class="acc-grid">
         <div class="acc-card"><h3>Downspouts</h3><p>2×3 and 3×4 in standard and oversized profiles, cut to the lengths your run sheet calls for.</p></div>
         <div class="acc-card"><h3>Elbows &amp; Miters</h3><p>Inside and outside miters plus the full elbow range (A, B, 45°, strip and box) to turn corners and route water clean.</p></div>
@@ -346,19 +357,21 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     </div>
 
     <div class="section">
+      <div class="eyeline">03 &nbsp;/&nbsp; Matching</div>
       <h2>Can I match gutter color to an existing roof or trim?</h2>
       <div class="answer-block">Yes. The baked-on aluminum finishes are made to match common roof, trim, and siding colors, so a replacement run blends with what's already on the house. Tell Alpha the color you're matching when you order and we'll confirm current stock; copper and specialty finishes are available on request.</div>
-      <p>Colors apply to both <a href="https://alphagutterco.com/5-and-6-inch-k-style-seamless-gutter" style="color:var(--orange);font-weight:700;">5&quot; and 6&quot; K-style profiles</a>, fabricated to exact lengths through Alpha's <a href="https://alphagutterco.com/cut-and-drop-gutter-fabrication" style="color:var(--orange);font-weight:700;">cut &amp; drop service</a>.</p>
+      <p>Colors apply to both <a href="/5-and-6-inch-k-style-seamless-gutter" style="color:var(--orange);font-weight:700;">5&quot; and 6&quot; K-style profiles</a>, fabricated to exact lengths through Alpha's <a href="/cut-and-drop-gutter-fabrication" style="color:var(--orange);font-weight:700;">cut &amp; drop service</a>.</p>
     </div>
 
     <div class="section">
-      <h2>Where Alpha delivers</h2>
+      <div class="eyeline">04 &nbsp;/&nbsp; Coverage</div>
+      <h2>Where does Alpha deliver?</h2>
       <p>Color-matched gutter and accessories fabricated on site and dropped across Eastern Massachusetts from Alpha's New Bedford base. A few of the areas we cover:</p>
       <div class="crosslinks">
-        <a href="https://alphagutterco.com/seamless-gutters-new-bedford-ma">New Bedford</a>
-        <a href="https://alphagutterco.com/seamless-gutters-fall-river-ma">Fall River</a>
-        <a href="https://alphagutterco.com/seamless-gutters-taunton-ma">Taunton</a>
-        <a href="https://alphagutterco.com/service-area">All Service Areas</a>
+        <a href="/seamless-gutters-new-bedford-ma">New Bedford</a>
+        <a href="/seamless-gutters-fall-river-ma">Fall River</a>
+        <a href="/seamless-gutters-taunton-ma">Taunton</a>
+        <a href="/service-area">All Service Areas</a>
       </div>
     </div>
 
@@ -368,18 +381,18 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="faq">
   <div class="wrap">
     <h2>Colors &amp; Accessories — Common Questions</h2>
-    <div class="faq-item">
-      <h3>How many gutter colors does Alpha offer?</h3>
+    <details class="faq-item">
+      <summary>How many gutter colors does Alpha offer?</summary>
       <p>Alpha fabricates seamless gutter in 20-plus baked-on aluminum color options to match any roof, trim, or siding package. For a copper look, specify whether you need a copper-colored finish or solid copper and ask us to confirm the material. Confirm current color stock when you place your order.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What gutter accessories can Alpha supply with my order?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>What gutter accessories can Alpha supply with my order?</summary>
       <p>Downspouts in 2x3 and 3x4, elbows and miters, end caps, drop outlets, hidden hangers, screws and pipe bands, and gutter guard or leaf protection — all supplied to the same order so your crew isn't chasing parts.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Can I match gutter color to an existing roof or trim?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>Can I match gutter color to an existing roof or trim?</summary>
       <p>Yes. The 20-plus baked-on aluminum finishes are made to match common roof, trim, and siding colors. Tell Alpha your color when you order and we'll confirm current stock; copper and specialty finishes are available on request.</p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -421,8 +434,13 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="foot-links"><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="colors footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="colors footer leave review">Leave a Review</a></p>
-    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="colors footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="colors footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="https://alphagutterco.com/service-area">Service Area</a></p>
+    <div class="footer-title">
+      <a class="logo" href="/"><span class="alpha">ALPHA</span><span class="sub">SEAMLESS GUTTER LLC</span></a>
+      <span>English · Português · Español</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <p class="foot-links"><a href="/#run-sheet">Run sheet</a><a href="/#work">Our work</a><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="colors footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="colors footer leave review">Leave a Review</a></p>
+    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="colors footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="colors footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="/service-area">Service Area</a></p>
     <p class="updated" style="text-align:center;">Last updated: December 2026</p>
   </div>
 </footer>

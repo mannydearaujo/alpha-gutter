@@ -27,8 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   --orange:#c84c14;--orange-text:#f47f3f;--orange-dark:#9f360c;--ink:#272b33;--ink-2:#323742;
@@ -266,7 +265,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
       "@id": "https://alphagutterco.com/cut-and-drop-gutter-fabrication#webpage",
       "url": "https://alphagutterco.com/cut-and-drop-gutter-fabrication",
       "name": "Cut and Drop Seamless Gutters in MA | Alpha Seamless Gutter",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntity": {
         "@id": "https://alphagutterco.com/cut-and-drop-gutter-fabrication#service"
       },
@@ -278,28 +277,33 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 }
 </script>
 <link rel="stylesheet" href="/site-layout.css">
+<link rel="stylesheet" href="/home-intro.css">
+<link rel="stylesheet" href="/service-layout.css">
+<script defer src="/service-nav.js"></script>
 </head>
-<body>
+<body class="service fabrication" id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="topbar">
+<header>
   <div class="wrap">
-    <span>Materials only ◆ On-site fabrication ◆ Same-day &amp; next-day delivery</span>
-    <span><a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="cut-drop topbar email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="cut-drop topbar phone">508-496-5173</a></span>
-  </div>
-</div>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="https://alphagutterco.com"><span>Alpha</span> Seamless Gutter</a>
-    <nav>
-      <a class="navlink" href="https://alphagutterco.com/#services">Services</a>
-      <a class="navlink" href="https://alphagutterco.com/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
-      <a class="navlink" href="https://alphagutterco.com/#colors">Colors</a>
-      <a class="navlink" href="https://alphagutterco.com/service-area">Service Area</a>
-      <div class="header-buttons">
+    <a href="/" class="logo" aria-label="Alpha Seamless Gutter, LLC">
+      <span class="alpha">ALPHA</span>
+      <span class="sub">SEAMLESS GUTTER LLC</span>
+    </a>
+    <a class="signal header-quote small" href="#quote" data-track="quote_request_click" data-track-label="cut-drop nav quote">Get a Quote</a>
+    <button class="hamburger" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a class="navlink" href="/#services">Products</a>
+      <a class="navlink" aria-current="page" href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
+      <a class="navlink" href="/gutter-colors-and-accessories">Colors</a>
+      <a class="navlink" href="/service-area">Service Area</a>
+      <div class="nav-cta">
         <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="cut-drop nav call">Call Now</a>
-        <a class="btn btn-orange" href="#quote" data-track="quote_request_click" data-track-label="cut-drop nav quote">Get a Quote</a>
+        <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="cut-drop nav text">Text my run sheet</a>
       </div>
     </nav>
+    <a class="signal header-quote" href="#quote" data-track="quote_request_click" data-track-label="cut-drop nav quote">Get a Quote</a>
   </div>
 </header>
 
@@ -308,16 +312,17 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="page-hero">
   <div class="wrap">
     <div class="supply-copy">
-        <h1>Cut &amp; Drop Seamless Gutters</h1>
+        <div class="eyeline">On-site fabrication</div>
+        <h1>Cut &amp; drop <span>seamless gutters</span></h1>
         <p class="lead">Alpha brings the machine to your job in Eastern Massachusetts and cuts 5″ or 6″ K-style aluminum gutter to your lengths. Your crew installs it.</p>
         <p class="route">Have a long run? Call with the length and where the truck can park.</p>
         <div class="order-actions">
-          <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="cut-and-drop-gutter-fabrication hero phone">Call 508-496-5173</a>
-          <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="cut-and-drop-gutter-fabrication hero text">Text my run sheet</a>
+          <a class="btn btn-orange" href="/#run-sheet">Build a run sheet</a>
+          <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="cut-and-drop-gutter-fabrication hero phone">Call 508-496-5173</a>
         </div>
-        <div class="hero-links"><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="cut-and-drop-gutter-fabrication reviews">Read Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="cut-and-drop-gutter-fabrication quote">Request a quote</a></div>
+        <div class="hero-links"><a href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="cut-and-drop-gutter-fabrication hero text">Text runs</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="cut-and-drop-gutter-fabrication reviews">Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="cut-and-drop-gutter-fabrication quote">Get a quote</a></div>
     </div>
-    <figure class="page-photo"><img src="/assets/gallery-machine-running-960.webp" srcset="/assets/gallery-machine-running-480.webp 480w, /assets/gallery-machine-running-560.webp 560w, /assets/gallery-machine-running-720.webp 720w, /assets/gallery-machine-running-816.webp 816w, /assets/gallery-machine-running-960.webp 960w" sizes="(max-width: 760px) min(540px, 100vw - max(40px, 8vw)), min(460px, (100vw - 48px - max(32px, 4vw)) / 2.04)" alt="Seamless gutter being fabricated from the back of the Alpha box truck" width="960" height="720" fetchpriority="high" decoding="async"></figure>
+    <figure class="service-photo"><img src="/assets/side-truck-1240.webp" srcset="/assets/side-truck-640.webp 640w, /assets/side-truck-960.webp 960w, /assets/side-truck-1240.webp 1240w" sizes="(max-width: 1024px) 100vw, 51vw" width="1240" height="1240" alt="Illustration of a gutter extending straight behind an Alpha truck onto level supports" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -326,8 +331,15 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Cut &amp; Drop Gutter Fabrication</span></nav>
 
     <div class="section" id="on-site">
+      <div class="eyeline">01 &nbsp;/&nbsp; Fabrication</div>
       <h2>What happens when the truck arrives?</h2>
       <p class="answer-block">With cut and drop, Alpha forms each seamless gutter at your job site. The machine shapes aluminum coil into a continuous K-style run, and we cut it to the length on your run sheet. Your crew checks the pieces and parts before hanging them.</p>
+      <ol class="dispatch-steps">
+        <li><a href="/#run-sheet">Send each length</a></li>
+        <li>Confirm the route</li>
+        <li>We form each run</li>
+        <li>Your crew installs</li>
+      </ol>
       <div class="field-photos">
         <figure>
           <img src="/assets/gallery-machine-closeup-720.webp" srcset="/assets/gallery-machine-closeup-480.webp 480w, /assets/gallery-machine-closeup-560.webp 560w, /assets/gallery-machine-closeup-720.webp 720w, /assets/gallery-machine-closeup-816.webp 816w, /assets/gallery-machine-closeup-960.webp 960w" sizes="(max-width: 640px) min(100vw - 40px, 92vw), (max-width: 880px) calc(46vw - 10px), 406px" width="960" height="720" alt="Aluminum coil feeding the gutter machine inside Alpha’s truck" loading="lazy" decoding="async">
@@ -341,31 +353,35 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     </div>
 
     <div class="section">
+      <div class="eyeline">02 &nbsp;/&nbsp; Truck access</div>
       <h2>Can I order one long run without hauling it?</h2>
       <p class="answer-block">Yes. Alpha can fabricate very long runs if there’s enough clear space behind the truck. Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="long run phone">508-496-5173</a> with your longest run and job location so we can confirm availability.</p>
       <p>Have two separate roof edges? List each measurement, such as 32 ft front and 28 ft back. A 60 ft total alone won’t tell us where to cut. <a href="/#run-sheet">Build your gutter run sheet</a>.</p>
     </div>
 
     <div class="section">
+      <div class="eyeline">03 &nbsp;/&nbsp; Materials</div>
       <h2>What gutter profiles can Alpha fabricate on site?</h2>
       <div class="answer-block">Alpha uses .032-inch aluminum for both 5″ and 6″ K-style seamless gutters in every aluminum color. Downspouts, elbows, miters, end caps, outlets, hangers, and leaf protection are cut and supplied to the same order.</div>
-      <p>See the <a href="https://alphagutterco.com/5-and-6-inch-k-style-seamless-gutter" style="color:var(--orange);font-weight:700;">5&quot; and 6&quot; K-style comparison</a> for sizing, and <a href="https://alphagutterco.com/gutter-colors-and-accessories" style="color:var(--orange);font-weight:700;">colors and accessories</a> for the full finish and parts list.</p>
+      <p>See the <a href="/5-and-6-inch-k-style-seamless-gutter" style="color:var(--orange);font-weight:700;">5&quot; and 6&quot; K-style comparison</a> for sizing, and <a href="/gutter-colors-and-accessories" style="color:var(--orange);font-weight:700;">colors and accessories</a> for the full finish and parts list.</p>
     </div>
 
     <div class="section">
+      <div class="eyeline">04 &nbsp;/&nbsp; Scheduling</div>
       <h2>How fast can Alpha fabricate and deliver?</h2>
       <div class="answer-block">Call or text before noon to request same-day delivery. Availability depends on distance, the truck schedule and stock. Next-day delivery is standard. Confirm the drop window before scheduling your crew.</div>
-      <p>See <a href="https://alphagutterco.com/same-day-gutter-delivery" style="color:var(--orange);font-weight:700;">same-day &amp; next-day delivery</a> for how rush orders work, or check the <a href="https://alphagutterco.com/service-area" style="color:var(--orange);font-weight:700;">service area</a> for coverage near your job.</p>
+      <p>See <a href="/same-day-gutter-delivery" style="color:var(--orange);font-weight:700;">same-day &amp; next-day delivery</a> for how rush orders work, or check the <a href="/service-area" style="color:var(--orange);font-weight:700;">service area</a> for coverage near your job.</p>
     </div>
 
     <div class="section">
+      <div class="eyeline">05 &nbsp;/&nbsp; Coverage</div>
       <h2>Where does Alpha deliver?</h2>
       <p>Alpha fabricates and drops across Eastern Massachusetts from its New Bedford base. A few of the areas we cover:</p>
       <div class="crosslinks">
-        <a href="https://alphagutterco.com/seamless-gutters-new-bedford-ma">New Bedford</a>
-        <a href="https://alphagutterco.com/seamless-gutters-fall-river-ma">Fall River</a>
-        <a href="https://alphagutterco.com/seamless-gutters-taunton-ma">Taunton</a>
-        <a href="https://alphagutterco.com/service-area">All Service Areas</a>
+        <a href="/seamless-gutters-new-bedford-ma">New Bedford</a>
+        <a href="/seamless-gutters-fall-river-ma">Fall River</a>
+        <a href="/seamless-gutters-taunton-ma">Taunton</a>
+        <a href="/service-area">All Service Areas</a>
       </div>
     </div>
 
@@ -375,26 +391,26 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="faq">
   <div class="wrap">
     <h2>Cut &amp; Drop — Common Questions</h2>
-    <div class="faq-item">
-      <h3>Does Alpha install the gutter it fabricates?</h3>
+    <details class="faq-item">
+      <summary>Does Alpha install the gutter it fabricates?</summary>
       <p>No. Alpha is a materials supplier and mobile fabricator. We cut and drop custom-length seamless gutter for contractors, roofers, siding companies, and homeowners; your crew handles installation.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What does the cut and drop fabrication machine produce on site?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>What does the cut and drop fabrication machine produce on site?</summary>
       <p>Our truck-mounted machine rolls continuous 5-inch and 6-inch K-style aluminum gutter to your exact measurements with no field seams. Include quantities for downspouts, elbows, miters, end caps, outlets and hangers on your order.</p>
-    </div>
-    <div class="faq-item">
-      <h3>How quickly can Alpha fabricate and drop an order?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>How quickly can Alpha fabricate and drop an order?</summary>
       <p>Same-day and next-day openings depend on the route and available materials. Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="cut-drop inline phone">508-496-5173</a> with your profile, color, lengths, and timing to confirm.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Is chop and drop the same as cut and drop?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>Is chop and drop the same as cut and drop?</summary>
       <p>Yes. Both terms describe on-site fabrication and a materials drop. Alpha brings the gutter machine to the job, forms each run and leaves installation to your crew.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What should I check before my crew hangs the gutter?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>What should I check before my crew hangs the gutter?</summary>
       <p>Match each length to its roof edge. Check the profile and finish, then count end caps, outlets and hangers against the order while the material is still on the ground.</p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -435,8 +451,13 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="foot-links"><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="cut-drop footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="cut-drop footer leave review">Leave a Review</a></p>
-    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="cut-drop footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="cut-drop footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="https://alphagutterco.com/service-area">Service Area</a></p>
+    <div class="footer-title">
+      <a class="logo" href="/"><span class="alpha">ALPHA</span><span class="sub">SEAMLESS GUTTER LLC</span></a>
+      <span>English · Português · Español</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <p class="foot-links"><a href="/#run-sheet">Run sheet</a><a href="/#work">Our work</a><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="cut-drop footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="cut-drop footer leave review">Leave a Review</a></p>
+    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="cut-drop footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="cut-drop footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="/service-area">Service Area</a></p>
     <p class="updated" style="text-align:center;">Last updated: December 2026</p>
   </div>
 </footer>

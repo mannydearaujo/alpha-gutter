@@ -27,8 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   --orange:#c84c14;--orange-text:#f47f3f;--orange-dark:#9f360c;--ink:#272b33;--ink-2:#323742;
@@ -252,28 +251,33 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <link rel="stylesheet" href="/site-layout.css">
 <link rel="stylesheet" href="/order-options.css">
 <script defer src="/order-options.js"></script>
+<link rel="stylesheet" href="/home-intro.css">
+<link rel="stylesheet" href="/service-layout.css">
+<script defer src="/service-nav.js"></script>
 </head>
-<body>
+<body class="service sizes" id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="topbar">
+<header>
   <div class="wrap">
-    <span>Materials only ◆ On-site fabrication ◆ Same-day &amp; next-day delivery</span>
-    <span><a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="kstyle topbar email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="kstyle topbar phone">508-496-5173</a></span>
-  </div>
-</div>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="https://alphagutterco.com"><span>Alpha</span> Seamless Gutter</a>
-    <nav>
-      <a class="navlink" href="https://alphagutterco.com/#services">Services</a>
-      <a class="navlink" href="https://alphagutterco.com/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
-      <a class="navlink" href="https://alphagutterco.com/#colors">Colors</a>
-      <a class="navlink" href="https://alphagutterco.com/service-area">Service Area</a>
-      <div class="header-buttons">
+    <a href="/" class="logo" aria-label="Alpha Seamless Gutter, LLC">
+      <span class="alpha">ALPHA</span>
+      <span class="sub">SEAMLESS GUTTER LLC</span>
+    </a>
+    <a class="signal header-quote small" href="#quote" data-track="quote_request_click" data-track-label="kstyle nav quote">Get a Quote</a>
+    <button class="hamburger" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a class="navlink" href="/#services">Products</a>
+      <a class="navlink" href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
+      <a class="navlink" href="/gutter-colors-and-accessories">Colors</a>
+      <a class="navlink" href="/service-area">Service Area</a>
+      <div class="nav-cta">
         <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="kstyle nav call">Call Now</a>
-        <a class="btn btn-orange" href="#quote" data-track="quote_request_click" data-track-label="kstyle nav quote">Get a Quote</a>
+        <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="kstyle nav text">Text my run sheet</a>
       </div>
     </nav>
+    <a class="signal header-quote" href="#quote" data-track="quote_request_click" data-track-label="kstyle nav quote">Get a Quote</a>
   </div>
 </header>
 
@@ -282,16 +286,17 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="page-hero">
   <div class="wrap">
     <div class="supply-copy">
-        <h1>5&quot; &amp; 6&quot; K-Style<br>Seamless Gutter</h1>
+        <div class="eyeline">Aluminum profiles</div>
+        <h1>5″ &amp; 6″ K-style <span>seamless gutter</span></h1>
         <p class="lead">Alpha uses .032-inch aluminum for both 5″ and 6″ K-style seamless gutters in every aluminum color. The 6″ profile has a wider channel. Confirm the size with your installer before ordering.</p>
         <p class="route">Call or text before noon for same-day requests. We’ll confirm the route and stock.</p>
         <div class="order-actions">
-          <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="5-and-6-inch-k-style-seamless-gutter hero phone">Call 508-496-5173</a>
-          <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="5-and-6-inch-k-style-seamless-gutter hero text">Text my run sheet</a>
+          <a class="btn btn-orange" href="#compare">Compare sizes</a>
+          <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="5-and-6-inch-k-style-seamless-gutter hero phone">Call 508-496-5173</a>
         </div>
-        <div class="hero-links"><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="5-and-6-inch-k-style-seamless-gutter reviews">Read Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="5-and-6-inch-k-style-seamless-gutter quote">Request a quote</a></div>
+        <div class="hero-links"><a href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="5-and-6-inch-k-style-seamless-gutter hero text">Text runs</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="5-and-6-inch-k-style-seamless-gutter reviews">Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="5-and-6-inch-k-style-seamless-gutter quote">Get a quote</a></div>
     </div>
-    <figure class="page-photo"><img src="/assets/gallery-machine-closeup-960.webp" srcset="/assets/gallery-machine-closeup-480.webp 480w, /assets/gallery-machine-closeup-560.webp 560w, /assets/gallery-machine-closeup-720.webp 720w, /assets/gallery-machine-closeup-816.webp 816w, /assets/gallery-machine-closeup-960.webp 960w" sizes="(max-width: 760px) min(540px, 100vw - max(40px, 8vw)), min(460px, (100vw - 48px - max(32px, 4vw)) / 2.04)" alt="Alpha Seamless Gutter mobile machine with aluminum gutter coil inside the truck" width="960" height="720" fetchpriority="high" decoding="async"></figure>
+    <figure class="service-photo"><img src="/assets/supply-gutter.webp" width="720" height="720" alt="Illustration of a black K-style gutter profile" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -300,19 +305,28 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>5&quot; &amp; 6&quot; K-Style Seamless Gutter</span></nav>
 
     <div class="section">
+      <div class="eyeline">01 &nbsp;/&nbsp; Profiles</div>
       <h2>What's the difference between 5&quot; and 6&quot; K-style gutter?</h2>
       <div class="answer-block">Both are K-style seamless aluminum gutter with the same familiar crown-molding face. The difference is capacity: a 5&quot; channel suits most standard residential roofs, while a 6&quot; channel is wider and moves more water — useful on larger roof areas or steeper pitches. Alpha fabricates both to exact lengths.</div>
       <p>K-style is the most common gutter profile on homes across Eastern Massachusetts because the flat back mounts cleanly to the fascia and the shape carries more water than a half-round of the same width. Alpha runs both sizes from aluminum coil on the truck-mounted machine, so the runs come out continuous and seamless — no field joints.</p>
     </div>
 
     <div class="section">
+      <div class="eyeline">02 &nbsp;/&nbsp; Measurements</div>
       <h2>What dimensions should I check for a match?</h2>
       <p>For an existing run, measure the top opening, back height and bottom width. Send a photo of the end profile with a ruler alongside it. Ask us to confirm the aluminum thickness, outlet size and compatible parts for the finish you need.</p>
     </div>
 
-    <div class="section">
+    <div class="section" id="compare">
+      <div class="eyeline">03 &nbsp;/&nbsp; Size guide</div>
       <h2>Which gutter size should I order for the job?</h2>
       <div class="answer-block">As a general guide, 5&quot; K-style handles typical residential roofs, and 6&quot; K-style is chosen for larger or steeper roofs, high-runoff areas, or light commercial work where more water capacity helps. The right call depends on roof area, pitch, and downspout count — send those details and Alpha will fabricate the size that fits.</div>
+      <figure class="profiles">
+        <img src="/assets/k-profiles-1600.webp" srcset="/assets/k-profiles-800.webp 800w, /assets/k-profiles-1600.webp 1600w" sizes="(max-width: 1440px) 91vw, 1280px" width="1600" height="616" alt="The 5-inch K-style channel on the left is narrower than the 6-inch channel on the right" loading="lazy">
+        <strong>5″ K-style</strong>
+        <strong>6″ K-style</strong>
+        <figcaption>Illustrative profiles. Have your installer verify the dimensions before ordering.</figcaption>
+      </figure>
       <table class="compare-table">
         <caption>General sizing guidance — confirm the right profile for your specific roof when you place the order.</caption>
         <thead>
@@ -321,7 +335,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
         <tbody>
           <tr><th scope="row">Typical use</th><td>Standard residential roofs</td><td>Larger / steeper roofs, light commercial</td></tr>
           <tr><th scope="row">Water capacity</th><td>Standard channel</td><td>Wider channel, more flow</td></tr>
-          <tr><th scope="row">Material</th><td>Seamless aluminum</td><td>Seamless aluminum</td></tr>
+          <tr><th scope="row">Material</th><td>.032″ aluminum</td><td>.032″ aluminum</td></tr>
           <tr><th scope="row">Fabrication</th><td>Cut to exact length on site</td><td>Cut to exact length on site</td></tr>
           <tr><th scope="row">Colors</th><td>20+ options</td><td>20+ options</td></tr>
         </tbody>
@@ -336,25 +350,28 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     </div>
 
     <div class="section">
+      <div class="eyeline">04 &nbsp;/&nbsp; Fabrication</div>
       <h2>Why seamless instead of sectional gutter?</h2>
       <div class="answer-block">Seamless gutter is run as one continuous length per side, so there are no mid-run joints to seal or eventually leak. Fewer seams means fewer failure points and a cleaner finished line your clients notice. Alpha fabricates each run to your exact measurement on site — no standard-length splices.</div>
-      <p>That's the core of every Alpha order: continuous 5&quot; or 6&quot; aluminum gutter cut where the work happens. See <a href="https://alphagutterco.com/cut-and-drop-gutter-fabrication" style="color:var(--orange);font-weight:700;">how cut &amp; drop fabrication works</a> for the full process.</p>
+      <p>That's the core of every Alpha order: continuous 5&quot; or 6&quot; aluminum gutter cut where the work happens. See <a href="/cut-and-drop-gutter-fabrication" style="color:var(--orange);font-weight:700;">how cut &amp; drop fabrication works</a> for the full process.</p>
     </div>
 
     <div class="section">
+      <div class="eyeline">05 &nbsp;/&nbsp; Finishes</div>
       <h2>What colors and accessories come with each profile?</h2>
       <div class="answer-block">Both 5&quot; and 6&quot; K-style come in 20+ baked-on aluminum color options, with matching downspouts (2×3 and 3×4), elbows, miters, end caps, outlets, hangers, and leaf protection cut to the same order. One stop so your crew isn't chasing parts.</div>
-      <p>Browse the full list on <a href="https://alphagutterco.com/gutter-colors-and-accessories" style="color:var(--orange);font-weight:700;">gutter colors &amp; accessories</a>.</p>
+      <p>Browse the full list on <a href="/gutter-colors-and-accessories" style="color:var(--orange);font-weight:700;">gutter colors &amp; accessories</a>.</p>
     </div>
 
     <div class="section">
-      <h2>Where Alpha delivers</h2>
+      <div class="eyeline">06 &nbsp;/&nbsp; Coverage</div>
+      <h2>Where does Alpha deliver?</h2>
       <p>Both profiles fabricated on site and dropped across Eastern Massachusetts from Alpha's New Bedford base. A few of the areas we cover:</p>
       <div class="crosslinks">
-        <a href="https://alphagutterco.com/seamless-gutters-new-bedford-ma">New Bedford</a>
-        <a href="https://alphagutterco.com/seamless-gutters-fall-river-ma">Fall River</a>
-        <a href="https://alphagutterco.com/seamless-gutters-taunton-ma">Taunton</a>
-        <a href="https://alphagutterco.com/service-area">All Service Areas</a>
+        <a href="/seamless-gutters-new-bedford-ma">New Bedford</a>
+        <a href="/seamless-gutters-fall-river-ma">Fall River</a>
+        <a href="/seamless-gutters-taunton-ma">Taunton</a>
+        <a href="/service-area">All Service Areas</a>
       </div>
     </div>
 
@@ -364,18 +381,18 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="faq">
   <div class="wrap">
     <h2>5&quot; &amp; 6&quot; K-Style — Common Questions</h2>
-    <div class="faq-item">
-      <h3>Should I use 5-inch or 6-inch K-style gutter?</h3>
+    <details class="faq-item">
+      <summary>Should I use 5-inch or 6-inch K-style gutter?</summary>
       <p>5-inch K-style is the common size for typical residential roofs, while 6-inch K-style carries more water and is often used on larger roof areas, steeper pitches, or light commercial work. Call <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="kstyle inline phone">508-496-5173</a> with your roof details and Alpha will fabricate the size your job calls for.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Is 6-inch gutter worth it over 5-inch?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>Is 6-inch gutter worth it over 5-inch?</summary>
       <p>6-inch K-style has a wider channel. Have your installer check the roof area, outlets and downspout layout before changing sizes. On a standard residential roof, 5-inch is usually sufficient. Alpha fabricates both to exact lengths so you choose what fits the job.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Does Alpha fabricate both sizes on site?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>Does Alpha fabricate both sizes on site?</summary>
       <p>Yes. Alpha's mobile machine fabricates both 5-inch and 6-inch K-style seamless aluminum gutter to your exact lengths at the job site, in 20-plus colors, with matching downspouts and accessories. Materials only; your crew installs.</p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -417,8 +434,13 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="foot-links"><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="kstyle footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="kstyle footer leave review">Leave a Review</a></p>
-    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="kstyle footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="kstyle footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="https://alphagutterco.com/service-area">Service Area</a></p>
+    <div class="footer-title">
+      <a class="logo" href="/"><span class="alpha">ALPHA</span><span class="sub">SEAMLESS GUTTER LLC</span></a>
+      <span>English · Português · Español</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <p class="foot-links"><a href="/#run-sheet">Run sheet</a><a href="/#work">Our work</a><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="kstyle footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="kstyle footer leave review">Leave a Review</a></p>
+    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="kstyle footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="kstyle footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="/service-area">Service Area</a></p>
     <p class="updated" style="text-align:center;">Last updated: December 2026</p>
   </div>
 </footer>

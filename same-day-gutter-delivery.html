@@ -27,8 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   --orange:#c84c14;--orange-text:#f47f3f;--orange-dark:#9f360c;--ink:#272b33;--ink-2:#323742;
@@ -276,7 +275,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
       "@id": "https://alphagutterco.com/same-day-gutter-delivery#webpage",
       "url": "https://alphagutterco.com/same-day-gutter-delivery",
       "name": "Same-Day Gutter Delivery in MA | Alpha Seamless Gutter",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-20",
       "mainEntity": {
         "@id": "https://alphagutterco.com/same-day-gutter-delivery#service"
       },
@@ -288,28 +287,33 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 }
 </script>
 <link rel="stylesheet" href="/site-layout.css">
+<link rel="stylesheet" href="/home-intro.css">
+<link rel="stylesheet" href="/service-layout.css">
+<script defer src="/service-nav.js"></script>
 </head>
-<body>
+<body class="service delivery" id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="topbar">
+<header>
   <div class="wrap">
-    <span>Materials only ◆ On-site fabrication ◆ Same-day &amp; next-day delivery</span>
-    <span><a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="sameday topbar email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday topbar phone">508-496-5173</a></span>
-  </div>
-</div>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="https://alphagutterco.com"><span>Alpha</span> Seamless Gutter</a>
-    <nav>
-      <a class="navlink" href="https://alphagutterco.com/#services">Services</a>
-      <a class="navlink" href="https://alphagutterco.com/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
-      <a class="navlink" href="https://alphagutterco.com/#colors">Colors</a>
-      <a class="navlink" href="https://alphagutterco.com/service-area">Service Area</a>
-      <div class="header-buttons">
-        <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday nav call">Call Now</a>
-        <a class="btn btn-orange" href="#quote" data-track="quote_request_click" data-track-label="sameday nav quote">Get a Quote</a>
+    <a href="/" class="logo" aria-label="Alpha Seamless Gutter, LLC">
+      <span class="alpha">ALPHA</span>
+      <span class="sub">SEAMLESS GUTTER LLC</span>
+    </a>
+    <a class="signal header-quote small" href="#quote" data-track="quote_request_click" data-track-label="sameday nav quote">Get a Quote</a>
+    <button class="hamburger" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a class="navlink" href="/#services">Products</a>
+      <a class="navlink" href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
+      <a class="navlink" href="/gutter-colors-and-accessories">Colors</a>
+      <a class="navlink" href="/service-area">Service Area</a>
+      <div class="nav-cta">
+        <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday nav call">Call Now</a>
+        <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20%0ADelivery%20date%20and%20deadline%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="sameday nav text">Text job details</a>
       </div>
     </nav>
+    <a class="signal header-quote" href="#quote" data-track="quote_request_click" data-track-label="sameday nav quote">Get a Quote</a>
   </div>
 </header>
 
@@ -318,16 +322,17 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="page-hero">
   <div class="wrap">
     <div class="supply-copy">
-        <h1>Same-Day &amp; Next-Day<br>Gutter Delivery</h1>
-        <p class="lead">Need seamless gutter today in Eastern Massachusetts? Alpha forms 5″ or 6″ K-style aluminum gutter on site for your crew to install.</p>
-        <p class="route">Call or text before noon for a same-day request. We’ll check distance, truck availability and stock.</p>
+        <div class="eyeline">Eastern Massachusetts</div>
+        <h1>Same-day &amp; next-day <span>gutter delivery</span></h1>
+        <p class="lead">Need gutters today? Call or text before noon. We’ll check the route, schedule and stock.</p>
+        <p class="route">Alpha forms 5″ and 6″ K-style gutter on site. Your crew installs. Ask about next-day and Saturday openings.</p>
         <div class="order-actions">
           <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="same-day-gutter-delivery hero phone">Call 508-496-5173</a>
-          <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="same-day-gutter-delivery hero text">Text my run sheet</a>
+          <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20%0ADelivery%20date%20and%20deadline%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="same-day-gutter-delivery hero text">Text job details</a>
         </div>
         <div class="hero-links"><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="same-day-gutter-delivery reviews">Read Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="same-day-gutter-delivery quote">Request a quote</a></div>
     </div>
-    <figure class="page-photo"><img src="/assets/gallery-alpha-truck-work-960.webp" srcset="/assets/gallery-alpha-truck-work-480.webp 480w, /assets/gallery-alpha-truck-work-720.webp 720w, /assets/gallery-alpha-truck-work-960.webp 960w" sizes="(max-width: 760px) min(540px, 100vw - max(40px, 8vw)), calc((min(100vw, 1100px) - 48px - clamp(32px, 4vw, 60px)) / 2.04)" alt="Alpha Seamless Gutter box truck fabricating a long seamless gutter run" width="960" height="720" fetchpriority="high" decoding="async"></figure>
+    <figure class="service-photo"><img src="/assets/truck-1200.webp" srcset="/assets/truck-480.webp 480w, /assets/truck-720.webp 720w, /assets/truck-960.webp 960w, /assets/truck-1200.webp 1200w" sizes="(max-width: 1024px) 100vw, 51vw" width="1200" height="807" alt="Alpha Seamless Gutter mobile fabrication truck" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -336,6 +341,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Same-Day &amp; Next-Day Delivery</span></nav>
 
     <div class="section" id="availability">
+      <div class="eyeline">01 &nbsp;/&nbsp; Availability</div>
       <h2>Can I get seamless gutters delivered today?</h2>
       <p class="answer-block">Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday inline phone">508-496-5173</a> with your job town, longest run and the latest time your crew can take delivery. Alpha checks the truck route, order size, color and matching parts. Wait for a confirmed delivery window before scheduling your crew.</p>
       <figure class="delivery-review">
@@ -345,30 +351,33 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     </div>
 
     <div class="section" id="rush-order">
+      <div class="eyeline">02 &nbsp;/&nbsp; Rush orders</div>
       <h2>What should I text for a rush order?</h2>
       <p class="answer-block">Use the <a href="/#run-sheet">gutter run sheet</a> to total your footage and find the longest piece. Text us the list with your job town and deadline. Include the profile, finish, part counts and a place for the truck to park. If the timing is flexible, give us a second window that works for your crew.</p>
       <div class="dispatch-example">
         <h3>Example text to Alpha</h3>
         <p>Framingham today by 2 pm. Two runs of 6″ white K-style, 32 ft front and 28 ft back. Four end caps and two outlets. Open driveway. Can you confirm the delivered price and time?</p>
-        <a class="btn btn-orange" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="delivery example text">Text your own run sheet</a>
+        <a class="btn btn-orange" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20%0ADelivery%20date%20and%20deadline%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="delivery example text">Text your own run sheet</a>
       </div>
     </div>
 
     <div class="section">
+      <div class="eyeline">03 &nbsp;/&nbsp; Scheduling</div>
       <h2>What if today’s truck is booked?</h2>
       <p class="answer-block">Ask for the next available window in your town. If your crew can take delivery tomorrow, tell us when someone will be on site. Confirm the color and matching parts before committing to a new time, especially if you’re matching existing gutter.</p>
       <p><a href="/cut-and-drop-gutter-fabrication#on-site">See how the truck forms gutter on site</a>.</p>
     </div>
 
     <div class="section">
+      <div class="eyeline">04 &nbsp;/&nbsp; Coverage</div>
       <h2>Does same-day delivery cover my area?</h2>
       <div class="answer-block">Alpha delivers across Eastern Massachusetts from its New Bedford base — Southcoast MA, plus the wider region. Same-day or next-day availability depends on timing, schedule, and distance, so call with the job location and Alpha will confirm what's possible for your site.</div>
-      <p>Check the <a href="https://alphagutterco.com/service-area" style="color:var(--orange);font-weight:700;">service area</a> for coverage, or jump to a few of the areas we deliver to:</p>
+      <p>Check the <a href="/service-area" style="color:var(--orange);font-weight:700;">service area</a> for coverage, or jump to a few of the areas we deliver to:</p>
       <div class="crosslinks">
-        <a href="https://alphagutterco.com/seamless-gutters-new-bedford-ma">New Bedford</a>
-        <a href="https://alphagutterco.com/seamless-gutters-fall-river-ma">Fall River</a>
-        <a href="https://alphagutterco.com/seamless-gutters-taunton-ma">Taunton</a>
-        <a href="https://alphagutterco.com/service-area">All Service Areas</a>
+        <a href="/seamless-gutters-new-bedford-ma">New Bedford</a>
+        <a href="/seamless-gutters-fall-river-ma">Fall River</a>
+        <a href="/seamless-gutters-taunton-ma">Taunton</a>
+        <a href="/service-area">All Service Areas</a>
       </div>
     </div>
 
@@ -378,30 +387,30 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="faq">
   <div class="wrap">
     <h2>Delivery — Common Questions</h2>
-    <div class="faq-item">
-      <h3>How do I get same-day gutter delivery?</h3>
+    <details class="faq-item">
+      <summary>How do I get same-day gutter delivery?</summary>
       <p>Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday inline phone">508-496-5173</a> with your job town, size, color and individual lengths. Alpha checks the route and stock before confirming a delivery window.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What is the cutoff for same-day delivery?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>What is the cutoff for same-day delivery?</summary>
       <p>Call or text before noon to request same-day delivery. Availability depends on distance, the truck schedule and stock. Next-day delivery is standard. Confirm the drop window before scheduling your crew.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Does Alpha deliver seamless gutters on Saturdays?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>Does Alpha deliver seamless gutters on Saturdays?</summary>
       <p>Yes. Saturday delivery is available. Call or text 508-496-5173 with your job location, longest run and preferred time. We’ll check the route and stock before confirming a Saturday delivery window.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Does same-day delivery cover my area?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>Does same-day delivery cover my area?</summary>
       <p>Alpha delivers across Eastern Massachusetts from its New Bedford base. Same-day or next-day availability depends on timing and schedule, so call <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday inline phone">508-496-5173</a> with the job location to confirm.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Does sending a quote request reserve a truck?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>Does sending a quote request reserve a truck?</summary>
       <p>Wait for Alpha to confirm your delivery window. For a crew already on site, call with the town and deadline so we can check today’s route.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Can I get matching parts with a same-day order?</h3>
+    </details>
+    <details class="faq-item">
+      <summary>Can I get matching parts with a same-day order?</summary>
       <p>Include the size, finish and counts for end caps, outlets, elbows and hangers. Alpha checks availability for your order before confirming the drop.</p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -417,8 +426,13 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
       </div>
       <div class="qm-row">
         <div class="qm-field"><label for="q-size">Gutter Size</label><select id="q-size" name="gutter_size"><option>Not sure yet</option><option>5&quot; K-Style</option><option>6&quot; K-Style</option><option>Both 5&quot; &amp; 6&quot;</option></select></div>
-        <div class="qm-field"><label for="q-town">Job Town</label><input type="text" id="q-town" name="job_town" autocomplete="address-level2"></div>
+        <div class="qm-field"><label for="q-town">Job town and ZIP</label><input type="text" id="q-town" name="job_town" autocomplete="address-level2"></div>
       </div>
+      <div class="qm-row">
+        <div class="qm-field"><label for="q-speed">Requested delivery</label><select name="speed" id="q-speed"><option value="">Check availability</option><option>Same day</option><option>Next day</option><option>Saturday</option></select></div>
+        <div class="qm-field"><label for="q-needed">Date and time needed</label><input id="q-needed" name="needed" placeholder="Saturday by 10 am"></div>
+      </div>
+      <p class="confirm">Alpha will confirm the route and delivery window before dispatch.</p>
       <div class="qm-field"><label for="q-details">Run lengths, color, parts &amp; timing</label><textarea id="q-details" name="details" placeholder="Example: two 30 ft runs in white, four end caps, two outlets. Needed Tuesday by 2 pm."></textarea></div>
       <button class="btn btn-orange" type="submit">Send Quote Request</button>
       <div class="form-err" role="alert"></div>
@@ -433,7 +447,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     <p>Send your run sheet and check today’s truck schedule.</p>
     <div class="cta-actions">
       <a class="btn-white" href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday cta phone">Call 508-496-5173</a>
-      <a class="btn-white" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="sameday cta text">Text Alpha</a>
+      <a class="btn-white" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20%0ADelivery%20date%20and%20deadline%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="sameday cta text">Text Alpha</a>
     </div>
   </div>
 </section>
@@ -442,14 +456,19 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="foot-links"><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="sameday footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="sameday footer leave review">Leave a Review</a></p>
-    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="sameday footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="https://alphagutterco.com/service-area">Service Area</a></p>
+    <div class="footer-title">
+      <a class="logo" href="/"><span class="alpha">ALPHA</span><span class="sub">SEAMLESS GUTTER LLC</span></a>
+      <span>English · Português · Español</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <p class="foot-links"><a href="/#run-sheet">Run sheet</a><a href="/#work">Our work</a><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="sameday footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="sameday footer leave review">Leave a Review</a></p>
+    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="sameday footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="/service-area">Service Area</a></p>
     <p class="updated" style="text-align:center;">Last updated: December 2026</p>
   </div>
 </footer>
 <div class="mobile-bar">
   <a class="call" href="tel:+15084965173" data-track="phone_tap" data-track-label="sameday mobile call">&#9742; Call</a>
-  <a class="text" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="sameday mobile text">&#9993; Text</a>
+  <a class="text" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20%0ADelivery%20date%20and%20deadline%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="sameday mobile text">&#9993; Text</a>
   <a class="text" href="#quote" data-track="quote_request_click" data-track-label="sameday mobile quote">&#9998; Quote</a>
 </div>
 </body>
