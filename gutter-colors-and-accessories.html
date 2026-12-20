@@ -251,6 +251,8 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 }
 </script>
 <link rel="stylesheet" href="/site-layout.css">
+<link rel="stylesheet" href="/order-options.css">
+<script defer src="/order-options.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -302,6 +304,8 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
       <h2>What gutter colors does Alpha offer?</h2>
       <div class="answer-block">Alpha uses .032-inch aluminum for both 5″ and 6″ K-style seamless gutters in every aluminum color. The 18 swatches below show a sample of our 20+ finishes. Check the color against a physical sample and confirm stock for your job.</div>
       <p>Use these swatches as a guide. For an exact match, compare a physical sample and confirm the downspouts and elbows separately.</p>
+      <div class="order-options">
+      <div class="size-picks"></div>
       <div class="color-grid">
         <span class="color-chip"><span class="swatch" style="background:#f3f1ea;"></span>White</span>
         <span class="color-chip"><span class="swatch" style="background:#e7ddc5;"></span>Almond</span>
@@ -322,6 +326,11 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
         <span class="color-chip"><span class="swatch" style="background:#9a5a3f;"></span>Terra Cotta</span>
         <span class="color-chip"><span class="swatch" style="background:#b8442f;"></span>Brick Red</span>
       </div>
+      <div class="order-next" hidden>
+        <span class="selection" role="status"></span>
+        <a href="#quote" data-track="quote_request_click" data-track-label="color selection">Get a quote</a>
+      </div>
+    </div>
       <p style="margin-top:14px;font-size:.92rem;color:var(--text-soft);">Ask separately about copper and specialty finishes. Their specifications may differ. Swatch colors shown are approximate — confirm current stock when you place your order.</p>
     </div>
 
@@ -388,7 +397,8 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
         <div class="qm-field"><label for="q-size">Gutter Size</label><select id="q-size" name="gutter_size"><option>Not sure yet</option><option>5&quot; K-Style</option><option>6&quot; K-Style</option><option>Both 5&quot; &amp; 6&quot;</option></select></div>
         <div class="qm-field"><label for="q-town">Job Town</label><input type="text" id="q-town" name="job_town" autocomplete="address-level2"></div>
       </div>
-      <div class="qm-field"><label for="q-details">Run lengths, color, parts &amp; timing</label><textarea id="q-details" name="details" placeholder="Example: two 30 ft runs in white, four end caps, two outlets. Needed Tuesday by 2 pm."></textarea></div>
+      <div class="qm-field"><label for="q-finish">Gutter color</label><input type="text" name="finish" id="q-finish" placeholder="Finish or color"></div>
+      <div class="qm-field"><label for="q-details">Run lengths, parts &amp; timing</label><textarea id="q-details" name="details" placeholder="Example: two 30 ft runs in white, four end caps, two outlets. Needed Tuesday by 2 pm."></textarea></div>
       <button class="btn btn-orange" type="submit">Send Quote Request</button>
       <div class="form-err" role="alert"></div>
       <div class="form-msg" role="status" aria-live="polite">Thanks. Your request is on its way and we will be in touch shortly. Need it fast? Call <a href="tel:+15084965173" data-track="phone_tap" data-track-label="colors form success call">508-496-5173</a>.</div>

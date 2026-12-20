@@ -578,6 +578,8 @@
 <link rel="stylesheet" href="/home-intro.css">
 <link rel="stylesheet" href="/home-layout.css">
 <script defer src="/run-sheet.js"></script>
+<link rel="stylesheet" href="/order-options.css">
+<script defer src="/order-options.js"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -633,7 +635,8 @@
 <section class="run-sheet" id="run-sheet" data-panel>
   <div class="wrap">
     <div>
-      <h2>Build your gutter run sheet</h2>
+      <div class="legend">Cut list</div>
+      <h2>Build your run sheet</h2>
       <p>List each piece in feet and inches. Use quantity for matching lengths.</p>
       <div class="rs-example" id="rs-example">
       <h3>Example · 60 ft total</h3>
@@ -649,6 +652,8 @@
       </div>
     </div>
     <div id="rs" hidden>
+      <div id="rs-material"></div>
+      <a class="browse" href="#colors">Browse color samples</a>
       <div class="rs-grid rs-labels" aria-hidden="true"><span>Location</span><span>Qty</span><span>Feet</span><span>Inches</span></div>
       <div id="rs-rows"></div>
       <template id="rs-line">
@@ -667,7 +672,7 @@
         <div>Longest run<strong id="rs-long"></strong></div>
       </div>
       <details id="rs-options">
-        <summary>Job details and parts <span>(optional)</span></summary>
+        <summary>Delivery and parts <span>(optional)</span></summary>
         <div id="rs-fields"></div>
       </details>
       <div id="rs-status" role="status"></div>
@@ -757,11 +762,14 @@
 </section>
 <section id="colors" data-panel>
   <div class="wrap">
-    <div class="sec-head center">
-      <h2>20+ Gutter Colors</h2>
-      <p class="intro">These 18 sample colors are approximate. Send the finish name or a photo of the trim. We’ll confirm the closest available color and matching parts.</p>
+    <div class="sec-head">
+      <div class="legend">20+ finishes</div>
+      <h2>Choose size and color</h2>
+      <p class="intro">These 18 samples are approximate. Compare a physical sample for an exact match. We’ll confirm stock and matching parts.</p>
     </div>
-    <div class="color-grid">
+    <div class="order-options">
+      <div class="size-picks"></div>
+      <div class="color-grid">
       <div class="swatch"><div class="chip" style="background:#f3f1ea;"></div><div class="nm">White</div></div>
       <div class="swatch"><div class="chip" style="background:#e7ddc5;"></div><div class="nm">Almond</div></div>
       <div class="swatch"><div class="chip" style="background:#d8c7a3;"></div><div class="nm">Sandstone</div></div>
@@ -780,6 +788,12 @@
       <div class="swatch"><div class="chip" style="background:#2f3c2e;"></div><div class="nm">Hunter Green</div></div>
       <div class="swatch"><div class="chip" style="background:#9a5a3f;"></div><div class="nm">Terra Cotta</div></div>
       <div class="swatch"><div class="chip" style="background:#b8442f;"></div><div class="nm">Brick Red</div></div>
+    </div>
+      <div class="order-next" hidden>
+        <span class="selection" role="status"></span>
+        <a class="back-sheet" href="#run-sheet">Run sheet</a>
+        <a href="#quote" data-track="quote_request_click" data-track-label="color selection">Get a quote</a>
+      </div>
     </div>
     <p class="color-note">Confirm the finish and matching parts before you order. <a href="/gutter-colors-and-accessories">Check colors and accessories</a></p>
   </div>
@@ -1096,6 +1110,86 @@
 <section id="quote" data-panel>
   <div class="wrap">
     <div class="quote-grid">
+      <div class="form-card">
+        <h2 class="form-heading">Gutter order details</h2>
+        <p class="fsub">Only your name and phone are required. Add the job details you have.</p>
+        <!-- Form delivery and error handling live in /site-forms.js (Formspree). -->
+        <form id="qform" data-quote-form="homepage quote form" action="https://formspree.io/f/mwvzegaj" method="POST">
+          <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="frow">
+            <div class="field">
+              <label for="f-name">Name <span class="req">*</span></label>
+              <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-company">Company</label>
+              <input type="text" id="f-company" name="company" placeholder="Company name" autocomplete="organization">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="f-phone">Phone <span class="req">*</span></label>
+              <input type="tel" id="f-phone" name="phone" inputmode="tel" placeholder="(508) 000-0000" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input type="email" id="f-email" name="email" placeholder="you@email.com" autocomplete="email">
+            </div>
+          </div>
+          <a class="browse" href="#colors">Choose a size and color</a>
+          <div class="frow">
+            <div class="field">
+              <label for="f-size">Gutter Size</label>
+              <select id="f-size" name="gutter_size">
+                <option>Not sure yet</option>
+                <option>5&quot; K-Style</option>
+                <option>6&quot; K-Style</option>
+                <option>Both 5&quot; &amp; 6&quot;</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-town">Job town and ZIP</label>
+              <input type="text" id="f-town" name="job_town" placeholder="Town and ZIP" autocomplete="address-level2">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field"><label for="f-finish">Gutter color</label><input type="text" id="f-finish" name="finish" placeholder="Finish or color"></div>
+            <div class="field"><label for="f-needed">Date and time needed</label><input type="text" id="f-needed" name="needed" placeholder="Tuesday by 2 pm"></div>
+          </div>
+          <div class="field">
+            <p id="rs-pending" hidden>Your run sheet is separate. <a href="#run-sheet">Review and attach it</a> to include the cuts.</p>
+            <div id="rs-attached" hidden>
+              <strong>Attached run sheet</strong>
+              <pre></pre>
+              <a href="#run-sheet">Edit runs</a>
+              <button type="button" id="rs-remove">Detach sheet</button>
+            </div>
+            <label for="f-details"><span>Each run length and job notes</span><span>Job notes</span></label>
+            <textarea id="f-details" name="details" placeholder="Front 32 ft, back 28 ft. Open driveway behind the truck."></textarea>
+          </div>
+          <details class="run-options">
+            <summary>Parts, delivery and reply preferences</summary>
+          <div class="frow">
+            <div class="field"><label for="f-buyer">Ordering as</label><select id="f-buyer" name="buyer"><option value="">Choose if known</option><option>Contractor</option><option>Homeowner</option><option>Property manager</option><option>Other</option></select></div>
+            <div class="field"><label for="f-reply">Preferred reply</label><select id="f-reply" name="reply"><option value="">Choose if known</option><option>Call</option><option>Text</option></select></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label for="f-speed">Delivery request</label><select id="f-speed" name="speed"><option value="">Choose if known</option><option>Same day</option><option>Next day</option><option>Saturday</option><option>Flexible</option></select></div>
+            <div class="field"><label for="f-protection">Leaf protection</label><select id="f-protection" name="protection"><option value="">Choose if known</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label for="f-downspouts">Downspouts</label><input type="text" id="f-downspouts" name="downspouts" placeholder="Size, length and count"></div>
+            <div class="field"><label for="f-corners">Elbows and miters</label><input type="text" id="f-corners" name="corners" placeholder="Types and counts"></div>
+          </div>
+<div class="field"><label for="f-hardware">End caps, outlets and hangers</label><input type="text" id="f-hardware" name="hardware" placeholder="Counts for each part"></div>
+          </details>
+          <button class="btn btn-orange btn-lg" id="f-submit" type="submit">Send Quote Request</button>
+          <p class="form-note">We typically respond the same business day.</p>
+          <div class="form-err" role="alert"></div>
+          <div class="form-msg" id="f-msg" role="status" aria-live="polite">Thanks &mdash; your request is on its way. We&rsquo;ll be in touch shortly. Need it fast? Call <b><a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="home inline phone">508-496-5173</a></b>.</div>
+        </form>
+      </div>
+
       <div class="contact-block">
         <div class="sec-head">
           <h2>Request A Quote</h2>
@@ -1142,83 +1236,6 @@
         </div>
       </div>
 
-      <div class="form-card">
-        <h3>Gutter order details</h3>
-        <p class="fsub">Only your name and phone are required. Add the job details you have.</p>
-        <!-- Form delivery and error handling live in /site-forms.js (Formspree). -->
-        <form id="qform" data-quote-form="homepage quote form" action="https://formspree.io/f/mwvzegaj" method="POST">
-          <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="frow">
-            <div class="field">
-              <label for="f-name">Name <span class="req">*</span></label>
-              <input type="text" id="f-name" name="name" placeholder="Your name" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="f-company">Company</label>
-              <input type="text" id="f-company" name="company" placeholder="Company name" autocomplete="organization">
-            </div>
-          </div>
-          <div class="frow">
-            <div class="field">
-              <label for="f-phone">Phone <span class="req">*</span></label>
-              <input type="tel" id="f-phone" name="phone" inputmode="tel" placeholder="(508) 000-0000" autocomplete="tel" required>
-            </div>
-            <div class="field">
-              <label for="f-email">Email</label>
-              <input type="email" id="f-email" name="email" placeholder="you@email.com" autocomplete="email">
-            </div>
-          </div>
-          <div class="frow">
-            <div class="field">
-              <label for="f-size">Gutter Size</label>
-              <select id="f-size" name="gutter_size">
-                <option>Not sure yet</option>
-                <option>5&quot; K-Style</option>
-                <option>6&quot; K-Style</option>
-                <option>Both 5&quot; &amp; 6&quot;</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-town">Job town and ZIP</label>
-              <input type="text" id="f-town" name="job_town" placeholder="Town and ZIP" autocomplete="address-level2">
-            </div>
-          </div>
-          <div class="frow">
-            <div class="field"><label for="f-finish">Gutter color</label><input type="text" id="f-finish" name="finish" placeholder="Finish or color"></div>
-            <div class="field"><label for="f-needed">Date and time needed</label><input type="text" id="f-needed" name="needed" placeholder="Tuesday by 2 pm"></div>
-          </div>
-          <div class="field">
-            <div id="rs-attached" hidden>
-              <strong>Attached run sheet</strong>
-              <pre></pre>
-              <a href="#run-sheet">Edit runs</a>
-              <button type="button" id="rs-remove">Detach sheet</button>
-            </div>
-            <label for="f-details"><span>Each run length and job notes</span><span>Job notes</span></label>
-            <textarea id="f-details" name="details" placeholder="Front 32 ft, back 28 ft. Open driveway behind the truck."></textarea>
-          </div>
-          <details class="run-options">
-            <summary>Parts, delivery and reply preferences</summary>
-          <div class="frow">
-            <div class="field"><label for="f-buyer">Ordering as</label><select id="f-buyer" name="buyer"><option value="">Choose if known</option><option>Contractor</option><option>Homeowner</option><option>Property manager</option><option>Other</option></select></div>
-            <div class="field"><label for="f-reply">Preferred reply</label><select id="f-reply" name="reply"><option value="">Choose if known</option><option>Call</option><option>Text</option></select></div>
-          </div>
-          <div class="frow">
-            <div class="field"><label for="f-speed">Delivery request</label><select id="f-speed" name="speed"><option value="">Choose if known</option><option>Same day</option><option>Next day</option><option>Saturday</option><option>Flexible</option></select></div>
-            <div class="field"><label for="f-protection">Leaf protection</label><select id="f-protection" name="protection"><option value="">Choose if known</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
-          </div>
-          <div class="frow">
-            <div class="field"><label for="f-downspouts">Downspouts</label><input type="text" id="f-downspouts" name="downspouts" placeholder="Size, length and count"></div>
-            <div class="field"><label for="f-corners">Elbows and miters</label><input type="text" id="f-corners" name="corners" placeholder="Types and counts"></div>
-          </div>
-<div class="field"><label for="f-hardware">End caps, outlets and hangers</label><input type="text" id="f-hardware" name="hardware" placeholder="Counts for each part"></div>
-          </details>
-          <button class="btn btn-orange btn-lg" id="f-submit" type="submit">Send Quote Request</button>
-          <p class="form-note">We typically respond the same business day.</p>
-          <div class="form-err" role="alert"></div>
-          <div class="form-msg" id="f-msg" role="status" aria-live="polite">Thanks &mdash; your request is on its way. We&rsquo;ll be in touch shortly. Need it fast? Call <b><a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="home inline phone">508-496-5173</a></b>.</div>
-        </form>
-      </div>
     </div>
   </div>
 </section>

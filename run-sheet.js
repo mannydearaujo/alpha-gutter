@@ -16,10 +16,13 @@
     input.id = 'rs-' + key;
     input.removeAttribute('name');
     input.value = source.value;
-    input.addEventListener('input', () => { source.value = input.value; });
+    input.addEventListener('input', () => {
+      source.value = input.value;
+      source.dispatchEvent(new Event('input', {bubbles: true}));
+    });
     source.addEventListener('input', () => { input.value = source.value; clearMessage(); });
     label.append(input);
-    id('rs-fields').append(label);
+    id(['size', 'finish'].includes(key) ? 'rs-material' : 'rs-fields').append(label);
   }
 
   function clearMessage() {
@@ -91,6 +94,7 @@
       longest = Math.max(longest, length);
       runs.push({name: name || 'Run ' + (i + 1), quantity: Number(qty.value), length});
     });
+    id('rs-pending').hidden = !attached.hidden || (!count && !error);
     id('rs-count').textContent = error ? '—' : count;
     id('rs-total').textContent = error ? '—' : measure(total);
     id('rs-long').textContent = error ? '—' : measure(longest);
@@ -127,6 +131,7 @@
       panel.opener = id('rs-quote');
     }
     attached.hidden = false;
+    id('rs-pending').hidden = true;
     if (id('f-speed').value || fields.slice(5).some(key => id('f-' + key).value)) {
       quote.querySelector('.run-options').open = true;
     }
@@ -136,6 +141,7 @@
   };
   id('rs-remove').onclick = () => {
     attached.hidden = true;
+    update();
     id('f-details').focus();
   };
   quote.addEventListener('submit', e => {
