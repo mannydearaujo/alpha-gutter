@@ -27,8 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   --orange:#c84c14;--orange-text:#f47f3f;--orange-dark:#9f360c;--ink:#272b33;--ink-2:#323742;
@@ -271,28 +270,35 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 }
 </script>
 <link rel="stylesheet" href="/site-layout.css">
+<link rel="stylesheet" href="/home-intro.css">
+<link rel="stylesheet" href="/service-layout.css">
+<link rel="stylesheet" href="/local-layout.css">
+<script defer src="/service-nav.js"></script>
+<script defer src="/local-actions.js"></script>
 </head>
-<body>
+<body class="service town" id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="topbar">
+<header>
   <div class="wrap">
-    <span>Materials only ◆ On-site fabrication ◆ Same-day &amp; next-day delivery</span>
-    <span><a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="location topbar email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="location topbar phone">508-496-5173</a></span>
-  </div>
-</div>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="https://alphagutterco.com"><span>Alpha</span> Seamless Gutter</a>
-    <nav>
-      <a class="navlink" href="https://alphagutterco.com/#services">Services</a>
-      <a class="navlink" href="https://alphagutterco.com/#process">Cut &amp; Drop</a>
-      <a class="navlink" href="https://alphagutterco.com/#colors">Colors</a>
-      <a class="navlink" href="https://alphagutterco.com/service-area">Service Area</a>
-      <div class="header-buttons">
+    <a href="/" class="logo" aria-label="Alpha Seamless Gutter, LLC">
+      <span class="alpha">ALPHA</span>
+      <span class="sub">SEAMLESS GUTTER LLC</span>
+    </a>
+    <a class="signal header-quote small" href="#quote" data-track="quote_request_click" data-track-label="location nav quote">Get a Quote</a>
+    <button class="hamburger" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a class="navlink" href="/#services">Products</a>
+      <a class="navlink" href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
+      <a class="navlink" href="/gutter-colors-and-accessories">Colors</a>
+      <a class="navlink" href="/service-area">Service Area</a>
+      <div class="nav-cta">
         <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="location nav call">Call Now</a>
-        <a class="btn btn-orange" href="#quote" data-track="quote_request_click" data-track-label="location nav quote">Get a Quote</a>
+        <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20Dartmouth%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="location nav text">Text my run sheet</a>
       </div>
     </nav>
+    <a class="signal header-quote" href="#quote" data-track="quote_request_click" data-track-label="location nav quote">Get a Quote</a>
   </div>
 </header>
 
@@ -300,16 +306,17 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="page-hero">
   <div class="wrap">
     <div class="supply-copy">
-        <h1>Seamless Gutter Supply<br>in Dartmouth, MA</h1>
+        <div class="eyeline"><a href="/service-area#southcoast">SouthCoast</a></div>
+        <h1>Seamless gutter supply <span>in Dartmouth, MA</span></h1>
         <p class="lead">Alpha brings the machine to your Dartmouth job site. We cut 5″ and 6″ K-style seamless aluminum gutter to your measurements. Your crew installs it.</p>
         <p class="route">Call or text before noon to check today’s Dartmouth route. Availability depends on distance, schedule and stock.</p>
         <div class="order-actions">
           <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="Dartmouth hero phone">Call 508-496-5173</a>
-          <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20Dartmouth%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="Dartmouth hero text">Text my run sheet</a>
+          <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20Dartmouth%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="Dartmouth hero text">Text my run sheet</a>
         </div>
-        <div class="hero-links"><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="Dartmouth reviews">Read Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="Dartmouth quote">Request a quote</a></div>
+        <div class="hero-links"><a href="/#run-sheet">Build a run sheet</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="Dartmouth reviews">Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="Dartmouth quote">Get a quote</a></div>
     </div>
-    <figure class="page-photo"><img src="/assets/gallery-machine-running-960.webp" srcset="/assets/gallery-machine-running-480.webp 480w, /assets/gallery-machine-running-560.webp 560w, /assets/gallery-machine-running-720.webp 720w, /assets/gallery-machine-running-816.webp 816w, /assets/gallery-machine-running-960.webp 960w" sizes="(max-width: 760px) min(540px, 100vw - max(40px, 8vw)), min(460px, (100vw - 48px - max(32px, 4vw)) / 2.04)" alt="Seamless gutter being fabricated from the back of the Alpha box truck" width="960" height="720" fetchpriority="high" decoding="async"></figure>
+    <figure class="service-photo"><img src="/assets/gallery-machine-running-960.webp" srcset="/assets/gallery-machine-running-480.webp 480w, /assets/gallery-machine-running-560.webp 560w, /assets/gallery-machine-running-720.webp 720w, /assets/gallery-machine-running-816.webp 816w, /assets/gallery-machine-running-960.webp 960w" sizes="(max-width: 880px) 100vw, 51vw" alt="Seamless gutter being fabricated from the back of the Alpha box truck" width="960" height="720" fetchpriority="high" decoding="async"></figure>
   </div>
 </section>
 
@@ -317,70 +324,72 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/service-area">Service Area</a><span aria-hidden="true">/</span><span>Dartmouth</span></nav>
 
+    <section class="town-group">
+      <div class="eyeline">01 &nbsp;/&nbsp; Job site</div>
     <div class="section">
       <h2>Do you supply seamless gutters to contractors in Dartmouth?</h2>
       <div class="answer-block">Yes. Alpha Seamless Gutter supplies seamless aluminum gutter to roofers, siding contractors, and general contractors in Dartmouth, MA. We fabricate gutter to your exact lengths on site and deliver it to the job — your crew handles installation. Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="location inline phone">508-496-5173</a> to schedule a Dartmouth delivery.</div>
     </div>
-
     <div class="section">
       <h2>How does on-site cut &amp; drop fabrication work in Dartmouth?</h2>
       <div class="answer-block">Our fabrication machine comes to your Dartmouth job site. We run continuous 5&quot; or 6&quot; K-style aluminum gutter from your measurements, cut each section to exact length on location, and drop the finished runs for your crew.</div>
       <p>Dartmouth jobs can be spread across residential, coastal, and commercial parts of town, so bringing the machine to the site removes a separate supply-yard run. Alpha has real recurring deliveries in Dartmouth and confirms the route and timing directly with the crew.</p>
     </div>
-
+    </section>
+    <section class="town-group">
+      <div class="eyeline">02 &nbsp;/&nbsp; Materials</div>
     <div class="section">
       <h2>What gutter profiles and colors are available?</h2>
       <div class="answer-block">Alpha fabricates 5&quot; and 6&quot; K-style seamless aluminum gutter — the standard profiles for residential and light commercial work throughout Southcoast Massachusetts. We carry 20+ color options to match any roofline or trim, plus accessories: end caps, outlets, elbows, and hangers.</div>
     </div>
-
+    <div class="section town-service-links">
+      <h2>Plan the material for this job</h2>
+      <p>Review <a href="/cut-and-drop-gutter-fabrication" style="color:var(--orange);font-weight:700;">how cut &amp; drop fabrication works</a>, compare <a href="/5-and-6-inch-k-style-seamless-gutter" style="color:var(--orange);font-weight:700;">5&quot; and 6&quot; K-style profiles</a>, check <a href="/gutter-colors-and-accessories" style="color:var(--orange);font-weight:700;">colors and accessories</a>, or see the <a href="/same-day-gutter-delivery" style="color:var(--orange);font-weight:700;">same-day delivery process</a>.</p>
+    </div>
+    </section>
+    <section class="town-group">
+      <div class="eyeline">03 &nbsp;/&nbsp; Delivery</div>
     <div class="section">
       <h2>How fast can you deliver gutter to a Dartmouth job site?</h2>
       <div class="answer-block">Same-day and next-day delivery in Dartmouth depend on the truck route and available materials. Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="location inline phone">508-496-5173</a> with your run lengths, size, finish and preferred time. We’ll check the schedule before you book your crew.</div>
     </div>
-
     <div class="section">
       <h2>What areas near Dartmouth does Alpha Seamless Gutter serve?</h2>
       <div class="answer-block">Dartmouth is part of Alpha's core Southcoast delivery territory alongside New Bedford, Westport, and Fall River. Nearby Fairhaven and Acushnet jobs may also be scheduled by confirmation.</div>
     </div>
-
     <div class="section nearby-towns">
       <h2>Nearby towns Alpha delivers to</h2>
       <p><a href="/seamless-gutters-new-bedford-ma">New Bedford</a><a href="/seamless-gutters-westport-ma">Westport</a><a href="/seamless-gutters-fall-river-ma">Fall River</a><a href="/service-area">All service areas</a></p>
     </div>
-
+    </section>
+    <section class="town-group">
+      <div class="eyeline">04 &nbsp;/&nbsp; Ordering</div>
+    <div class="section homeowner-note">
+      <h2>Can I order gutter for my installer in Dartmouth?</h2>
+      <p>Yes. Have your installer confirm each length, size and color. Include counts for downspouts, elbows, end caps and hangers. Alpha supplies the material and your installer hangs it.</p>
+      <p class="ho-actions"><a href="tel:+15084965173" data-track="phone_tap" data-track-label="location homeowner call">Call 508-496-5173</a><a href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20Dartmouth%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="location homeowner text">Text your material list</a></p>
+    </div>
     <div class="section">
       <h2>About Alpha Seamless Gutter</h2>
       <p>Alpha Seamless Gutter is based next door in New Bedford and regularly delivers into Dartmouth. The business supplies material only, so roofing, siding, and gutter crews keep the installation work while Alpha handles exact-length fabrication and delivery.</p>
     </div>
-
-    <div class="section homeowner-note">
-      <h2>Can I order gutter for my installer in Dartmouth?</h2>
-      <p>Yes. Have your installer confirm each length, size and color. Include counts for downspouts, elbows, end caps and hangers. Alpha supplies the material and your installer hangs it.</p>
-      <p class="ho-actions"><a href="tel:+15084965173" data-track="phone_tap" data-track-label="location homeowner call">Call 508-496-5173</a><a href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20Dartmouth%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="location homeowner text">Text your material list</a></p>
-    </div>
-
-    <div class="section town-service-links">
-      <h2>Plan the material for this job</h2>
-      <p>Review <a href="https://alphagutterco.com/cut-and-drop-gutter-fabrication" style="color:var(--orange);font-weight:700;">how cut &amp; drop fabrication works</a>, compare <a href="https://alphagutterco.com/5-and-6-inch-k-style-seamless-gutter" style="color:var(--orange);font-weight:700;">5&quot; and 6&quot; K-style profiles</a>, check <a href="https://alphagutterco.com/gutter-colors-and-accessories" style="color:var(--orange);font-weight:700;">colors and accessories</a>, or see the <a href="https://alphagutterco.com/same-day-gutter-delivery" style="color:var(--orange);font-weight:700;">same-day delivery process</a>.</p>
-    </div>
-
-<div class="section alpha-local-quote-block">
+    <div class="section alpha-local-quote-block">
   <h2>Need gutter dropped at this job site?</h2>
   <div class="answer-block">Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="location inline phone">508-496-5173</a> with the profile, color, lengths, and timing. We quote fast, confirm delivery quickly, and keep the order focused on same-day or next-day job-site fabrication.</div>
-  <p><a href="tel:+15084965173" data-track="phone_tap" data-track-label="location cta call" style="color:var(--orange);font-weight:700;">Call or text 508-496-5173</a> or <a href="#quote" data-track="quote_request_click" data-track-label="location cta quote" style="color:var(--orange);font-weight:700;">send a quote request</a>.</p>
-  <p><a href="https://alphagutterco.com/" style="color:var(--orange);font-weight:700;">Back to homepage</a> &nbsp;|&nbsp; <a href="https://alphagutterco.com/service-area" style="color:var(--orange);font-weight:700;">See all service areas</a></p>
+  <p><a href="tel:+15084965173" data-track="phone_tap" data-track-label="location cta call" style="color:var(--orange);font-weight:700;">Call 508-496-5173</a> or <a href="#quote" data-track="quote_request_click" data-track-label="location cta quote" style="color:var(--orange);font-weight:700;">send a quote request</a>.</p>
+  <p><a href="/" style="color:var(--orange);font-weight:700;">Back to homepage</a> &nbsp;|&nbsp; <a href="/service-area" style="color:var(--orange);font-weight:700;">See all service areas</a></p>
 </div>
-    <p class="updated">Last updated: December 2026</p>
+    </section>
   </div>
 </div>
 
 <section class="faq">
   <div class="wrap">
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-item"><h3>Does Alpha Seamless Gutter install gutter in Dartmouth?</h3><p>No. Alpha supplies and fabricates seamless gutter; installation is handled by your crew. We deliver finished, custom-length gutter directly to your Dartmouth job site.</p></div>
-<div class="faq-item"><h3>Can I get custom lengths fabricated on site?</h3><p>Yes — on-site cut and drop fabrication is the core service. We bring the machine to the job site and cut every run to your exact measurements.</p></div>
-<div class="faq-item"><h3>What gutter sizes do you carry?</h3><p>Alpha fabricates 5-inch and 6-inch K-style seamless aluminum gutter.</p></div>
-<div class="faq-item"><h3>How do I place an order for a Dartmouth job?</h3><p>Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="location inline phone">508-496-5173</a> with your profile, color, and lengths. We'll schedule on-site fabrication — typically same-day or next-day for Dartmouth.</p></div>
+    <h2>Dartmouth ordering questions</h2>
+    <details class="faq-item"><summary>Does Alpha Seamless Gutter install gutter in Dartmouth?</summary><p>No. Alpha supplies and fabricates seamless gutter; installation is handled by your crew. We deliver finished, custom-length gutter directly to your Dartmouth job site.</p></details>
+<details class="faq-item"><summary>Can I get custom lengths fabricated on site?</summary><p>Yes — on-site cut and drop fabrication is the core service. We bring the machine to the job site and cut every run to your exact measurements.</p></details>
+<details class="faq-item"><summary>What gutter sizes do you carry?</summary><p>Alpha fabricates 5-inch and 6-inch K-style seamless aluminum gutter.</p></details>
+<details class="faq-item"><summary>How do I place an order for a Dartmouth job?</summary><p>Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="location inline phone">508-496-5173</a> with your profile, color, and lengths. We'll schedule on-site fabrication — typically same-day or next-day for Dartmouth.</p></details>
   </div>
 </section>
 
@@ -398,6 +407,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
         <div class="qm-field"><label for="q-size">Gutter Size</label><select id="q-size" name="gutter_size"><option>Not sure yet</option><option>5&quot; K-Style</option><option>6&quot; K-Style</option><option>Both 5&quot; &amp; 6&quot;</option></select></div>
         <div class="qm-field"><label for="q-town">Job Town</label><input type="text" id="q-town" name="job_town" autocomplete="address-level2" value="Dartmouth"></div>
       </div>
+      <p class="parking">Where can the truck park with room behind it for your longest run?</p>
       <div class="qm-field"><label for="q-details">Run lengths, color, parts &amp; timing</label><textarea id="q-details" name="details" placeholder="Example: two 30 ft runs in white, four end caps, two outlets. Needed Tuesday by 2 pm."></textarea></div>
       <button class="btn btn-orange" type="submit">Send Quote Request</button>
       <div class="form-err" role="alert"></div>
@@ -410,7 +420,10 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
   <div class="wrap">
     <h2>Need Seamless Gutter for a Job in Dartmouth?</h2>
     <p>Call or text us with your profile, color, and lengths — we'll schedule on-site cut &amp; drop fabrication for your next Dartmouth job.</p>
-    <a class="btn-white" href="tel:+15084965173" data-track="phone_tap" data-track-label="location cta phone">Call or Text 508-496-5173</a>
+    <div class="cta-actions">
+      <a class="btn-white" href="tel:+15084965173" data-track="phone_tap" data-track-label="location cta phone">Call 508-496-5173</a>
+      <a class="btn-white" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20Dartmouth%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="local cta text">Text job details</a>
+    </div>
   </div>
 </section>
 
@@ -418,13 +431,19 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="foot-links"><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="location footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="location footer leave review">Leave a Review</a></p>
-    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="location footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="location footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="https://alphagutterco.com/service-area">Service Area</a></p>
+    <div class="footer-title">
+      <a class="logo" href="/"><span class="alpha">ALPHA</span><span class="sub">SEAMLESS GUTTER LLC</span></a>
+      <span>English · Português · Español</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <p class="foot-links"><a href="/#run-sheet">Run sheet</a><a href="/#work">Our work</a><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="location footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="location footer leave review">Leave a Review</a></p>
+    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="location footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="location footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="/service-area">Service Area</a></p>
+    <p class="updated">Last updated: December 2026</p>
   </div>
 </footer>
 <div class="mobile-bar">
   <a class="call" href="tel:+15084965173" data-track="phone_tap" data-track-label="location mobile call">&#9742; Call</a>
-  <a class="text" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20Dartmouth%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="location mobile text">&#9993; Text</a>
+  <a class="text" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20Dartmouth%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="location mobile text">&#9993; Text</a>
   <a class="text" href="#quote" data-track="quote_request_click" data-track-label="location mobile quote">&#9998; Quote</a>
 </div>
 </body>

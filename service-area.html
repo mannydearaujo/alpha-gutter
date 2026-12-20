@@ -27,8 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{
   --orange:#c84c14;--orange-text:#f47f3f;--orange-dark:#9f360c;--ink:#272b33;--ink-2:#323742;
@@ -239,7 +238,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
       "@id": "https://alphagutterco.com/service-area",
       "url": "https://alphagutterco.com/service-area",
       "name": "Seamless Gutter Service Area — Eastern Massachusetts",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-20",
       "breadcrumb": {
         "@id": "https://alphagutterco.com/service-area#breadcrumb"
       },
@@ -281,28 +280,36 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 }
 </script>
 <link rel="stylesheet" href="/site-layout.css">
+<link rel="stylesheet" href="/home-intro.css">
+<link rel="stylesheet" href="/service-layout.css">
+<link rel="stylesheet" href="/local-layout.css">
+<script defer src="/service-nav.js"></script>
+<script defer src="/local-actions.js"></script>
+<script defer src="/town-finder.js"></script>
 </head>
-<body>
+<body class="service directory" id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-<div class="topbar">
+<header>
   <div class="wrap">
-    <span>Materials only ◆ On-site fabrication ◆ Same-day &amp; next-day delivery</span>
-    <span><a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="service area topbar email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="service area topbar phone">508-496-5173</a></span>
-  </div>
-</div>
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="https://alphagutterco.com"><span>Alpha</span> Seamless Gutter</a>
-    <nav>
-      <a class="navlink" href="https://alphagutterco.com/#services">Services</a>
-      <a class="navlink" href="https://alphagutterco.com/#process">Cut &amp; Drop</a>
-      <a class="navlink" href="https://alphagutterco.com/#colors">Colors</a>
-      <a class="navlink" href="https://alphagutterco.com/service-area">Service Area</a>
-      <div class="header-buttons">
+    <a href="/" class="logo" aria-label="Alpha Seamless Gutter, LLC">
+      <span class="alpha">ALPHA</span>
+      <span class="sub">SEAMLESS GUTTER LLC</span>
+    </a>
+    <a class="signal header-quote small" href="#quote" data-track="quote_request_click" data-track-label="service area nav quote">Get a Quote</a>
+    <button class="hamburger" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main" id="nav" aria-label="Main">
+      <a class="navlink" href="/#services">Products</a>
+      <a class="navlink" href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
+      <a class="navlink" href="/gutter-colors-and-accessories">Colors</a>
+      <a class="navlink" aria-current="page" href="/service-area">Service Area</a>
+      <div class="nav-cta">
         <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="service area nav call">Call Now</a>
-        <a class="btn btn-orange" href="#quote" data-track="quote_request_click" data-track-label="service area nav quote">Get a Quote</a>
+        <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="service area nav text">Text my run sheet</a>
       </div>
     </nav>
+    <a class="signal header-quote" href="#quote" data-track="quote_request_click" data-track-label="service area nav quote">Get a Quote</a>
   </div>
 </header>
 
@@ -311,16 +318,17 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 <section class="page-hero">
   <div class="wrap">
     <div class="supply-copy">
-        <h1>Seamless Gutter Supply<br>Across Eastern Massachusetts</h1>
+        <div class="eyeline">Service area</div>
+        <h1>Seamless gutter supply <span>across Eastern Massachusetts</span></h1>
         <p class="lead">From New Bedford, Alpha delivers 5″ and 6″ K-style aluminum gutter across the Southcoast, Metro West and Greater Boston. We fabricate at the job. Your crew installs it.</p>
         <p class="route">Town missing from the list? Send your town and ZIP to check the route.</p>
         <div class="order-actions">
-          <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="service-area hero phone">Call 508-496-5173</a>
-          <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="service-area hero text">Text my run sheet</a>
+          <a class="btn btn-orange" href="#towns">Find your town</a>
+          <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="service-area hero phone">Call 508-496-5173</a>
         </div>
-        <div class="hero-links"><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="service-area reviews">Read Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="service-area quote">Request a quote</a></div>
+        <div class="hero-links"><a href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="service-area hero text">Text job details</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="service-area reviews">Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="service-area quote">Get a quote</a></div>
     </div>
-    <figure class="page-photo"><img src="/assets/truck-960.webp" srcset="/assets/truck-480.webp 480w, /assets/truck-560.webp 560w, /assets/truck-720.webp 720w, /assets/truck-816.webp 816w, /assets/truck-960.webp 960w" sizes="(max-width: 760px) min(540px, 100vw - max(40px, 8vw)), min(460px, (100vw - 48px - max(32px, 4vw)) / 2.04)" alt="Alpha Seamless Gutter, LLC mobile fabrication truck" width="1400" height="941" fetchpriority="high" decoding="async"></figure>
+    <figure class="service-photo"><img src="/assets/neighborhood-1800.webp" srcset="/assets/neighborhood-960.webp 960w, /assets/neighborhood-1800.webp 1800w" sizes="100vw" width="1800" height="600" alt="" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -328,20 +336,31 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Service Area</span></nav>
 
-    <div class="section">
-      <h2>How Alpha Covers Eastern Massachusetts</h2>
-      <div class="answer-block">Alpha dispatches from New Bedford across the Southcoast, Route 24, Metro West and Greater Boston. Call or text before noon to request delivery today. Saturday delivery is also available. Distance, available materials and the truck schedule determine the earliest opening.</div>
-      <p>Don’t see your town? Send the job location, ZIP and longest run. We’ll check the route and how much clear space the truck needs.</p>
-      <div class="service-links">
-        <a class="service-link" href="/cut-and-drop-gutter-fabrication"><strong>Cut &amp; Drop Fabrication</strong><span>How the mobile machine produces exact job-site lengths.</span></a>
-        <a class="service-link" href="/same-day-gutter-delivery"><strong>Same-Day Delivery</strong><span>What to send and how to check today’s schedule.</span></a>
-        <a class="service-link" href="/5-and-6-inch-k-style-seamless-gutter"><strong>5&quot; &amp; 6&quot; K-Style</strong><span>Compare profiles and choose the right material for the job.</span></a>
-        <a class="service-link" href="/gutter-colors-and-accessories"><strong>Colors &amp; Accessories</strong><span>Review finishes, downspouts, elbows, hangers, and guards.</span></a>
+    <section id="towns" aria-labelledby="town-heading">
+      <div class="lookup">
+        <h2 id="town-heading">Find your job town</h2>
+        <div id="filter-tools" hidden>
+          <label for="town-filter">Search by town or ZIP</label>
+          <div class="filter-row">
+            <input id="town-filter" type="search" maxlength="80" autocomplete="off" placeholder="Town or ZIP code" aria-controls="regions">
+            <button type="button" id="reset-filter">Clear</button>
+          </div>
+        </div>
       </div>
-    </div>
-
+      <nav class="region-nav" aria-label="Delivery regions">
+        <a href="#southcoast">SouthCoast</a>
+        <a href="#route-24">Route 24</a>
+        <a href="#metro-west">Metro West</a>
+        <a href="#greater-boston">Greater Boston</a>
+      </nav>
+      <div class="route-check">
+        <p id="matches" role="status">Select a town for local details. For other jobs, send your town and ZIP so Alpha can check the route.</p>
+        <a class="btn btn-orange" href="#quote" id="ask-route" data-track="quote_request_click" data-track-label="service area ZIP inquiry">Request a route check</a>
+      </div>
+      <div id="regions">
     <div class="region-block" id="southcoast">
-      <h2>Southcoast &amp; I-195 — Home Territory</h2>
+      <div class="eyeline">01 &nbsp;/&nbsp; Delivery route</div>
+      <h2>SouthCoast &amp; I-195</h2>
       <p>We start in New Bedford and deliver to Dartmouth, Westport and Fall River. If your crew moves between job sites, include the town for each drop.</p>
       <div class="town-grid">
         <a href="/seamless-gutters-new-bedford-ma" class="town-card">New Bedford</a>
@@ -354,6 +373,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     </div>
 
     <div class="region-block" id="route-24">
+      <div class="eyeline">02 &nbsp;/&nbsp; Delivery route</div>
       <h2>Route 24 Corridor</h2>
       <p>For Taunton and Brockton jobs, send the ZIP and the latest time your crew can take delivery. We’ll check the Route 24 schedule.</p>
       <div class="town-grid">
@@ -363,6 +383,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     </div>
 
     <div class="region-block" id="metro-west">
+      <div class="eyeline">03 &nbsp;/&nbsp; Delivery route</div>
       <h2>Metro West</h2>
       <p>For Framingham and Waltham deliveries, send the longest run and let us know if the driveway is shared or access is limited.</p>
       <div class="town-grid">
@@ -373,6 +394,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
     </div>
 
     <div class="region-block" id="greater-boston">
+      <div class="eyeline">04 &nbsp;/&nbsp; Delivery route</div>
       <h2>Greater Boston</h2>
       <p>For Boston, Cambridge, Brookline, Newton and Quincy, tell us where the truck can park and whether there’s room behind it for your longest run.</p>
       <div class="town-grid">
@@ -385,33 +407,37 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
       <p class="coverage-list"><strong>Nearby coverage by confirmation:</strong> Somerville, Milton, Watertown, Arlington, Medford, Malden, Dedham, and Belmont.</p>
     </div>
 
+      </div>
+    </section>
+    <div class="section">
+      <div class="eyeline">Dispatch</div>
+      <h2>How do I confirm a delivery?</h2>
+      <div class="answer-block">Alpha dispatches from New Bedford across the Southcoast, Route 24, Metro West and Greater Boston. Call or text before noon to request delivery today. Saturday delivery is also available. Distance, available materials and the truck schedule determine the earliest opening.</div>
+      <p>Send the job location, ZIP and longest run. We’ll check the route and how much clear space the truck needs.</p>
+    </div>
+      <div class="service-links">
+        <a class="service-link" href="/cut-and-drop-gutter-fabrication"><strong>Cut &amp; Drop Fabrication</strong><span>How the mobile machine produces exact job-site lengths.</span></a>
+        <a class="service-link" href="/same-day-gutter-delivery"><strong>Same-Day Delivery</strong><span>What to send and how to check today’s schedule.</span></a>
+        <a class="service-link" href="/5-and-6-inch-k-style-seamless-gutter"><strong>5&quot; &amp; 6&quot; K-Style</strong><span>Compare profiles and choose the right material for the job.</span></a>
+        <a class="service-link" href="/gutter-colors-and-accessories"><strong>Colors &amp; Accessories</strong><span>Review finishes, downspouts, elbows, hangers, and guards.</span></a>
+      </div>
     <div class="section alpha-local-quote-block">
       <h2>Need gutter dropped at this job site?</h2>
       <div class="answer-block">Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="service area inline phone">508-496-5173</a> with the profile, color, lengths, and timing. Ask for a confirmed delivery window before scheduling your crew.</div>
-      <p><a href="tel:+15084965173" data-track="phone_tap" data-track-label="service area local call" style="color:var(--orange);font-weight:700;">Call or text 508-496-5173</a> or <a href="#quote" data-track="quote_request_click" data-track-label="service area local quote" style="color:var(--orange);font-weight:700;">request a quote below</a>.</p>
-      <p><a href="https://alphagutterco.com/" style="color:var(--orange);font-weight:700;">Back to homepage</a></p>
+      <p><a href="tel:+15084965173" data-track="phone_tap" data-track-label="service area local call" style="color:var(--orange);font-weight:700;">Call 508-496-5173</a> or <a href="#quote" data-track="quote_request_click" data-track-label="service area local quote" style="color:var(--orange);font-weight:700;">request a quote below</a>.</p>
+      <p><a href="/" style="color:var(--orange);font-weight:700;">Back to homepage</a></p>
     </div>
 
-    <div class="section">
-      <h2>Service Area Questions</h2>
-      <div class="answer-block">
-        <strong>What parts of Massachusetts does Alpha serve?</strong><br>
-        Alpha serves Southcoast Massachusetts, Metro West, and Greater Boston from its New Bedford base, with same-day or next-day delivery available depending on timing and schedule.
-      </div>
-      <div class="answer-block">
-        <strong>Can Alpha deliver outside the listed towns?</strong><br>
-        Yes, nearby towns may still be in range. Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="service area inline phone">508-496-5173</a> with the job location so Alpha can confirm coverage.
-      </div>
-      <div class="answer-block">
-        <strong>Who installs the gutter after delivery?</strong><br>
-        Alpha supplies and fabricates the gutter. Your contractor or crew handles installation.
-      </div>
-    </div>
-
-    <p class="updated">Last updated: December 2026</p>
   </div>
 </div>
-
+<section class="faq">
+  <div class="wrap">
+    <h2>Service area questions</h2>
+    <details class="faq-item"><summary>What parts of Massachusetts does Alpha serve?</summary><p>Alpha serves Southcoast Massachusetts, Metro West, and Greater Boston from its New Bedford base, with same-day or next-day delivery available depending on timing and schedule.</p></details>
+    <details class="faq-item"><summary>Can Alpha deliver outside the listed towns?</summary><p>Yes, nearby towns may still be in range. Call or text <a class="tel-inline" href="tel:+15084965173" data-track="phone_tap" data-track-label="service area inline phone">508-496-5173</a> with the job location so Alpha can confirm coverage.</p></details>
+    <details class="faq-item"><summary>Who installs the gutter after delivery?</summary><p>Alpha supplies and fabricates the gutter. Your contractor or crew handles installation.</p></details>
+  </div>
+</section>
 <section class="quote-mini" id="quote">
   <div class="wrap">
     <h2>Request a Quote</h2>
@@ -424,7 +450,7 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
       </div>
       <div class="qm-row">
         <div class="qm-field"><label for="q-size">Gutter Size</label><select id="q-size" name="gutter_size"><option>Not sure yet</option><option>5&quot; K-Style</option><option>6&quot; K-Style</option><option>Both 5&quot; &amp; 6&quot;</option></select></div>
-        <div class="qm-field"><label for="q-town">Job Town</label><input type="text" id="q-town" name="job_town" autocomplete="address-level2"></div>
+        <div class="qm-field"><label for="q-town">Job town and ZIP</label><input type="text" id="q-town" placeholder="Town and ZIP" name="job_town" autocomplete="address-level2"></div>
       </div>
       <div class="qm-field"><label for="q-details">Run lengths, color, parts &amp; timing</label><textarea id="q-details" name="details" placeholder="Example: two 30 ft runs in white, four end caps, two outlets. Needed Tuesday by 2 pm."></textarea></div>
       <button class="btn btn-orange" type="submit">Send Quote Request</button>
@@ -438,7 +464,10 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
   <div class="wrap">
     <h2>Don't See Your Town?</h2>
     <p>We may still cover your area. Call or text us and we'll confirm coverage for your job site.</p>
-    <a class="btn-white" href="tel:+15084965173" data-track="phone_tap" data-track-label="service area cta phone">Call or Text 508-496-5173</a>
+    <div class="cta-actions">
+      <a class="btn-white" href="tel:+15084965173" data-track="phone_tap" data-track-label="service area cta phone">Call 508-496-5173</a>
+      <a class="btn-white" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="local cta text">Text job details</a>
+    </div>
   </div>
 </section>
 
@@ -446,13 +475,19 @@ nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="foot-links"><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="service area footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="service area footer leave review">Leave a Review</a></p>
-    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="service area footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="service area footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="https://alphagutterco.com/service-area">Service Area</a></p>
+    <div class="footer-title">
+      <a class="logo" href="/"><span class="alpha">ALPHA</span><span class="sub">SEAMLESS GUTTER LLC</span></a>
+      <span>English · Português · Español</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+    <p class="foot-links"><a href="/#run-sheet">Run sheet</a><a href="/#work">Our work</a><a href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop Fabrication</a><a href="/5-and-6-inch-k-style-seamless-gutter">5&quot; &amp; 6&quot; K-Style</a><a href="/same-day-gutter-delivery">Same-Day Delivery</a><a href="/gutter-colors-and-accessories">Colors &amp; Accessories</a><a href="/service-area">Service Area</a><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="service area footer reviews">Google Reviews</a><a href="https://g.page/r/CWUBYzPV0YZmEBM/review" target="_blank" rel="noopener" data-track="review_click" data-track-label="service area footer leave review">Leave a Review</a></p>
+    <p>© 2026 Alpha Seamless Gutter, LLC &nbsp;|&nbsp; <a href="tel:+15084965173" data-track="phone_tap" data-track-label="service area footer phone">508-496-5173</a> &nbsp;|&nbsp; <a href="mailto:info@alphagutterco.com" data-track="email_click" data-track-label="service area footer email">info@alphagutterco.com</a> &nbsp;|&nbsp; <a href="/service-area">Service Area</a></p>
+    <p class="updated">Last updated: December 2026</p>
   </div>
 </footer>
 <div class="mobile-bar">
   <a class="call" href="tel:+15084965173" data-track="phone_tap" data-track-label="service area mobile call">&#9742; Call</a>
-  <a class="text" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="service area mobile text">&#9993; Text</a>
+  <a class="text" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%20and%20ZIP%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="service area mobile text">&#9993; Text</a>
   <a class="text" href="#quote" data-track="quote_request_click" data-track-label="service area mobile quote">&#9998; Quote</a>
 </div>
 </body>
