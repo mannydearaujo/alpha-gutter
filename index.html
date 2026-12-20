@@ -7,7 +7,7 @@
 <script defer src="/site-forms.js?v=3"></script>
 <title>Cut &amp; Drop Seamless Gutter Supply in MA | Alpha Gutter</title>
 <meta name="description" content="Seamless gutter supply for Eastern MA contractors. Build a run sheet for 5″ or 6″ K-style gutters cut on site. Call 508-496-5173 to check delivery.">
-<meta name="theme-color" content="#272b33">
+<meta name="theme-color" content="#1c1e20">
 <meta name="google-site-verification" content="JgWPTZd_EKuGruS2mIb0hbm2Wa_rUHwO1otYA9pNj7k" />
 <link rel="canonical" href="https://alphagutterco.com/">
 <meta property="og:title" content="Cut &amp; Drop Seamless Gutter Supply in MA | Alpha Gutter">
@@ -26,9 +26,6 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/truck-960.webp"
-      imagesrcset="assets/truck-480.webp 480w, assets/truck-560.webp 560w, assets/truck-720.webp 720w, assets/truck-816.webp 816w, assets/truck-960.webp 960w, assets/truck-1200.webp 1200w"
-      imagesizes="(max-width: 880px) min(100vw - 40px, 92vw), calc((min(100vw, 1200px) - clamp(40px, 8vw, 96px) - min(4vw, 56px)) / 2)" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -174,8 +171,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
   :root{
     --orange:#c84c14;
@@ -279,7 +275,7 @@
   .nav-cta{display:flex;align-items:center;gap:14px;}
   .hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;}
   .hamburger span{display:block;width:26px;height:3px;background:var(--on-dark);margin:5px 0;transition:.2s;}
-  @media(max-width:1160px){
+  @media(max-width:940px){
     nav.main{
       position:absolute;top:100%;left:0;right:0;background:var(--ink-2);
       flex-direction:column;align-items:stretch;gap:0;
@@ -294,17 +290,6 @@
     .header-cta-desktop{display:none;}
     .hamburger{display:block;}
   }
-
-  /* ---------- HERO ---------- */
-  .hero{background:var(--ink);color:var(--on-dark);position:relative;overflow:hidden;}
-  .hero .wrap{
-    display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;
-    padding:64px 26px 72px;position:relative;
-  }
-  .hero-copy{position:relative;z-index:2;}
-  .hero h1{font-size:clamp(2.9rem,5.6vw,4.7rem);color:#fff;margin:20px 0 0;}
-  .hero h1 .hl{color:var(--orange-text);text-shadow:3px 3px 0 rgba(0,0,0,.35);}
-  .hero .lead{font-size:1.16rem;color:var(--on-dark-soft);max-width:34ch;margin-top:20px;}
 
   /* photo slot */
   .photo-slot{
@@ -590,21 +575,11 @@
 </style>
 <link rel="stylesheet" href="/site-layout.css">
 <link rel="stylesheet" href="/run-sheet.css">
+<link rel="stylesheet" href="/home-intro.css">
 <script defer src="/run-sheet.js"></script>
 </head>
 <body class="home">
 <a class="skip-link" href="#main-content">Skip to main content</a>
-
-<!-- ============ TOP BAR ============ -->
-<div class="topbar">
-  <div class="wrap">
-    <div class="tb-left">Materials only &nbsp;<span class="dot">&#9670;</span>&nbsp; On-site fabrication &nbsp;<span class="dot">&#9670;</span>&nbsp; Same-day &amp; next-day delivery &nbsp;<span class="dot">&#9670;</span>&nbsp; English &middot; Portugu&ecirc;s &middot; Espa&ntilde;ol</div>
-    <div class="tb-right">
-      <a href="mailto:info@alphagutterco.com">info@alphagutterco.com</a>
-      <a href="tel:+15084965173"><b>508-496-5173</b></a>
-    </div>
-  </div>
-</div>
 
 <!-- ============ HEADER ============ -->
 <header>
@@ -613,67 +588,46 @@
       <span class="alpha">ALPHA</span>
       <span class="sub">SEAMLESS GUTTER LLC</span>
     </a>
+    <a class="signal header-quote small" href="#quote" data-track="quote_request_click" data-track-label="header quote">Get a Quote <span aria-hidden="true">↗</span></a>
     <button class="hamburger" id="burger" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <nav class="main" id="nav">
-      <a class="navlink" href="#services">Services</a>
-      <a class="navlink" href="#process">Cut &amp; Drop</a>
-      <a class="navlink" href="#work">Our Work</a>
-      <a class="navlink" href="#colors">Colors</a>
-      <a class="navlink" href="#area">Service Area</a>
+      <a class="navlink" href="#services">Products</a>
+      <a class="navlink" href="/cut-and-drop-gutter-fabrication">Cut &amp; Drop</a>
+      <a class="navlink" href="/gutter-colors-and-accessories">Colors</a>
+      <a class="navlink" href="/service-area">Service Area</a>
       <div class="nav-cta">
-        <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="nav call">Call Now</a>
-        <a class="btn btn-orange" href="#quote" data-track="quote_request_click" data-track-label="nav quote">Get a Quote</a>
+        <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="nav call">Call Now</a>
+        <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="home hero text">Text my run sheet</a>
       </div>
     </nav>
-    <div class="header-cta-desktop nav-cta">
-      <a class="btn btn-ghost" href="tel:+15084965173" data-track="phone_tap" data-track-label="header phone">&#9742; 508-496-5173</a>
-      <a class="btn btn-orange" href="#quote" data-track="quote_request_click" data-track-label="header quote">Get a Quote</a>
-    </div>
+    <a class="signal header-quote" href="#quote" data-track="quote_request_click" data-track-label="header quote">Get a Quote <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
 <main id="main-content">
-
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
+<section class="roofline" id="top">
+  <img src="assets/roofline-1536.webp" width="1536" height="1024" alt=""
+       srcset="assets/roofline-768.webp 768w, assets/roofline-1080.webp 1080w, assets/roofline-1536.webp 1536w"
+       sizes="(max-width: 620px) 115vw, 100vw" fetchpriority="high">
   <div class="wrap">
-    <div class="hero-copy">
-      <h1>Custom Gutters,<br><span class="hl">Cut &amp; Dropped</span><br>At Your Job.</h1>
-      <p class="lead">We form 5″ and 6″ K-style seamless gutters on site in Eastern Massachusetts. Materials only. Your crew installs.</p>
-      <p class="route"><strong>Need gutter today?</strong> Call or text before noon. We’ll check your town, route and stock.</p>
-      <div class="order-actions">
-          <a class="btn btn-orange" href="tel:+15084965173" data-track="phone_tap" data-track-label="home hero phone">Call 508-496-5173</a>
-          <a class="btn btn-ghost" href="sms:+15084965173?&amp;body=Gutter%20quote%0AJob%20town%3A%20%0ANeed%20by%3A%20%0A5%22%20or%206%22%3A%20%0AColor%3A%20%0ALength%20of%20each%20run%3A%20%0AParts%20and%20counts%3A%20%0ATruck%20access%3A%20" data-track="sms_tap" data-track-label="home hero text">Text my run sheet</a>
-        </div>
-      <div class="hero-links"><a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="home reviews"><span aria-hidden="true" style="color:#ffbf47;margin-right:.3em">★</span>5.0 · 15 Google reviews</a><a href="#quote" data-track="quote_request_click" data-track-label="hero quote">Request a quote</a><a href="#run-sheet">Build a run sheet</a></div>
-    </div>
-    <!-- HERO PHOTO — the Alpha Seamless Gutter truck -->
-    <div class="truck">
-      <div class="photo-slot hero-photo">
-        <img src="assets/truck-960.webp"
-           srcset="assets/truck-480.webp 480w, assets/truck-560.webp 560w, assets/truck-720.webp 720w, assets/truck-816.webp 816w, assets/truck-960.webp 960w, assets/truck-1200.webp 1200w"
-           sizes="(max-width: 880px) min(100vw - 40px, 92vw), calc((min(100vw, 1200px) - clamp(40px, 8vw, 96px) - min(4vw, 56px)) / 2)"
-           alt="Alpha Seamless Gutter, LLC mobile fabrication truck" width="1400" height="941" fetchpriority="high">
-      </div>
-      <a href="#area">Southcoast MA, Metro West &amp; Greater Boston <span aria-hidden="true">↓</span></a>
+    <p class="region">Greater Boston &nbsp;/&nbsp; Eastern MA</p>
+    <h1>Seamless<br>Gutters.<br><span>Cut &amp;<br>Dropped.</span></h1>
+    <p class="roofline-summary">We form 5″ and 6″ K-style gutters<br> at your job site. Your crew installs.</p>
+    <div class="order-actions">
+      <a class="signal" href="#run-sheet">Build a run sheet <span aria-hidden="true">↗</span></a>
+      <a class="direct" href="tel:+15084965173" data-track="phone_tap" data-track-label="home hero phone">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.2.4 2.4.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.47.6 3.6a1 1 0 0 1-.25 1z"/></svg>508-496-5173
+      </a>
     </div>
   </div>
 </section>
-
-<section id="reviews" aria-label="Customer reviews on Google">
-  <div class="wrap">
-    <figure>
-      <blockquote>“Always on time with deliveries and scheduling, very professional, and the gutter quality is excellent.”</blockquote>
-      <figcaption>MW Roofing &amp; Carpentry</figcaption>
-    </figure>
-    <figure>
-      <blockquote>“Excellent prices and materials, very good communication, and delivery at the promised time—I recommend them.”</blockquote>
-      <figcaption>Rodrigo M.</figcaption>
-    </figure>
-  </div>
-</section>
+<div class="rating">
+  <a href="https://share.google/JFSDFZNBX3WYAZYqX" target="_blank" rel="noopener" data-track="review_click" data-track-label="home reviews">
+    <strong>Google</strong> <span aria-hidden="true">★★★★★</span> <b>5.0</b> <u>15 reviews</u> <i aria-hidden="true">↗</i>
+  </a>
+</div>
 
 <section class="run-sheet" id="run-sheet">
   <div class="wrap">
@@ -740,6 +694,19 @@
 </section>
 
 <!-- ============ SERVICES ============ -->
+<section id="reviews" aria-label="Customer reviews on Google">
+  <div class="wrap">
+    <figure>
+      <blockquote>“Always on time with deliveries and scheduling, very professional, and the gutter quality is excellent.”</blockquote>
+      <figcaption>MW Roofing &amp; Carpentry</figcaption>
+    </figure>
+    <figure>
+      <blockquote>“Excellent prices and materials, very good communication, and delivery at the promised time—I recommend them.”</blockquote>
+      <figcaption>Rodrigo M.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section id="services">
   <div class="wrap">
     <div class="sec-head">
