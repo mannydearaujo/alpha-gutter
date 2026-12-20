@@ -35,9 +35,8 @@ header .logo .sub {
   text-transform: uppercase;
   white-space: nowrap;
 }
-.signal { padding: .88em 1.24em; background: var(--signal); color: #191a1c; }
-.signal span { font: 400 1.2em/.8 Arial, sans-serif; }
-.signal:hover { background: #ff8a4e; }
+.signal { padding: .88em 1.24em; background: #ca4606; color: #fff; }
+.signal:hover { background: #b64310; }
 .header-quote { font-size: clamp(15px, 1.44vw, 21px); }
 @media(min-width: 941px) {
   .header-quote.small { display: none; }
@@ -126,7 +125,7 @@ header .logo .sub {
 }
 @media(max-width: 360px) {
   header .logo .sub { letter-spacing: .2em; font-size: 8px; }
-  .header-quote span, .direct svg { display: none; }
+  .direct svg { display: none; }
   .rating a { gap: 6px; font-size: 14px; }
 }
 /* Keep the primary action in view on landscape laptops. */
