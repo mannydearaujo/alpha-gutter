@@ -1,7 +1,7 @@
 // The editable quote fields are the single source for ordering and sharing.
 (() => {
   const panel = document.querySelector('.order-options');
-  const form = document.querySelector('[data-quote-form]');
+  const form = document.getElementById('qform') || document.querySelector('[data-quote-form]');
   const size = form.elements.gutter_size;
   const finish = form.elements.finish;
   const grid = panel.querySelector('.color-grid');

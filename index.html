@@ -651,15 +651,21 @@
       <a href="/same-day-gutter-delivery">Check same-day and Saturday delivery</a>
       </div>
     </div>
-    <div id="rs" hidden>
-      <div id="rs-material"></div>
-      <a class="browse" href="#colors">Browse color samples</a>
-      <div class="rs-grid rs-labels" aria-hidden="true"><span>Feet</span><span>Run label</span><span>Qty</span></div>
+    <form id="rs" hidden data-quote-form="run sheet" method="POST" action="https://formspree.io/f/mwvzegaj">
+      <input class="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="rs-tabs" role="group" aria-label="Run sheet steps">
+        <button type="button" aria-current="step">01 Runs</button>
+        <button type="button">02 Materials</button>
+        <button type="button">03 Send</button>
+      </div>
+      <div class="rs-step">
+      <h3 tabindex="-1">Enter your runs</h3>
+      <div class="rs-grid rs-labels" aria-hidden="true"><span>Run label</span><span>Feet</span><span>Qty</span></div>
       <div id="rs-rows"></div>
       <template id="rs-line">
         <div class="rs-grid rs-row">
-          <input aria-label="Feet" inputmode="numeric" placeholder="0">
           <input aria-label="Run label" maxlength="48" autocomplete="off">
+          <input aria-label="Feet" inputmode="numeric" placeholder="0">
           <input aria-label="Quantity" inputmode="numeric" value="1">
           <button type="button" aria-label="Remove run"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h16M6 5V2h6v3M3 5l1 13h10l1-13M7 8v7m4-7v7"/></svg></button>
         </div>
@@ -670,21 +676,49 @@
         <div>Pieces<strong id="rs-count"></strong></div>
         <div>Longest run<strong id="rs-long"></strong></div>
       </div>
-      <details id="rs-options">
-        <summary>Delivery and parts <span>(optional)</span></summary>
-        <div id="rs-fields"></div>
-      </details>
+      </div>
+      <div class="rs-step" hidden>
+        <h3 tabindex="-1">Choose materials</h3>
+        <p>Pick what you know. You can skip this step.</p>
+        <div id="rs-material" hidden></div>
+        <h4>Gutter size</h4>
+        <div id="rs-sizes" class="rs-picks"></div>
+        <div class="rs-between"><h4>Gutter color</h4><button type="button" id="rs-expand" aria-expanded="false">All 18 samples</button></div>
+        <div id="rs-colors" class="rs-picks"></div>
+        <div id="rs-custom" hidden></div>
+        <p class="rs-note">Screen colors vary. Alpha will confirm stock.</p>
+        <details id="rs-options">
+          <summary>Accessories <span>Optional</span></summary>
+          <div id="rs-parts"><b>Quantity</b><b>2×3</b><b>3×4</b></div>
+          <div id="rs-fields"></div>
+        </details>
+        <details><summary>Delivery &amp; access <span>Optional</span></summary><div id="rs-delivery"></div></details>
+      </div>
+      <div class="rs-step" hidden>
+        <h3 tabindex="-1">Request a quote</h3>
+        <div class="rs-review">
+          <div class="rs-between"><strong id="rs-summary"></strong><button type="button" id="rs-edit">Edit runs</button></div>
+          <div id="rs-selection"></div>
+          <details><summary>See full run sheet</summary><pre id="rs-review"></pre><pre id="rs-review-parts"></pre></details>
+        </div>
+        <div id="rs-contact"></div>
+        <details><summary>More contact details <span>Optional</span></summary><div id="rs-extra"></div></details>
+        <div class="rs-tools">
+          <button type="button" id="rs-copy">Copy list</button>
+          <button type="button" id="rs-print">Print sheet</button>
+        </div>
+        <div class="form-err" role="alert"></div>
+        <div class="form-msg" role="status">Thanks, your request was sent. Alpha will confirm availability.</div>
+      </div>
       <div id="rs-status" role="status"></div>
       <textarea id="rs-manual" rows="6" aria-label="Copy run sheet manually" readonly hidden></textarea>
       <div class="rs-actions">
-        <button type="button" class="btn btn-orange" id="rs-quote">Add to quote</button>
-        <button type="button" class="btn" id="rs-text">Text Alpha</button>
+        <button type="button" class="btn" id="rs-back" hidden>Back</button>
+        <button type="button" class="btn btn-orange" id="rs-next">Next · Materials</button>
+        <button type="button" class="btn" id="rs-text" hidden>Text Alpha</button>
+        <button type="submit" class="btn btn-orange" id="rs-send" hidden>Request quote</button>
       </div>
-      <div class="rs-tools">
-        <button type="button" id="rs-copy">Copy list</button>
-        <button type="button" id="rs-print">Print sheet</button>
-      </div>
-    </div>
+    </form>
     <div class="example">
       <h3>Example gutter order</h3>
       <dl>
@@ -1156,7 +1190,7 @@
             <div class="field"><label for="f-needed">Date and time needed</label><input type="text" id="f-needed" name="needed" placeholder="Tuesday by 2 pm"></div>
           </div>
           <div class="field">
-            <p id="rs-pending" hidden>Your run sheet is separate. <a href="#run-sheet">Review and attach it</a> to include the cuts.</p>
+            <p id="rs-pending" hidden>Your run sheet is separate. <a href="#run-sheet">Review your runs</a> and open the Send step to attach them.</p>
             <div id="rs-attached" hidden>
               <strong>Attached run sheet</strong>
               <pre></pre>

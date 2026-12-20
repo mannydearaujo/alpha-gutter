@@ -22,8 +22,8 @@
   cursor: pointer;
 }
 #rs button:not(.btn):hover, #rs-attached button:hover { text-decoration: underline; }
-.rs-grid { display: grid; grid-template-columns: 20% minmax(0, 1fr) 18% 44px; gap: 8px; align-items: center; }
-.rs-grid > :not(:nth-child(2)) { text-align: center; }
+.rs-grid { display: grid; grid-template-columns: minmax(0, 1fr) 20% 18% 44px; gap: 8px; align-items: center; }
+.rs-grid > :not(:first-child) { text-align: center; }
 .rs-labels, .rs-totals { font: 600 1rem 'Barlow Semi Condensed', sans-serif; }
 .rs-row { margin-top: 8px; }
 #rs :is(input, select, textarea) {
@@ -72,7 +72,7 @@
 }
 @media (max-width: 520px) {
   #rs { --pad: 12px; margin-inline: -8px; }
-  .rs-grid { gap: 4px; grid-template-columns: max(52px,20%) minmax(0,1fr) max(44px,18%) 44px; }
+  .rs-grid { gap: 4px; grid-template-columns: minmax(0,1fr) max(52px,20%) max(44px,18%) 44px; }
   .rs-actions { gap: 8px; }
   #rs .btn { padding: 10px 3px; white-space: normal; min-height: 48px; }
   #rs-fields { grid-template-columns: minmax(0,1fr); }
@@ -99,3 +99,48 @@
   #run-sheet { padding-block: 24px; }
   #run-sheet h2 { font-size: clamp(1.65rem, 7.4vw, 2rem); }
 }
+
+/* Three-step cut list */
+#rs { font: 500 16px/1.35 'Barlow Semi Condensed',sans-serif; }
+#rs [hidden] { display:none !important; }
+.rs-tabs,.rs-picks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.rs-tabs { background:var(--ink); margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 18px; }
+#rs .rs-tabs button { color:#ddd; text-transform:uppercase; font-size:clamp(13px,3vw,16px); padding:0; border-bottom:4px solid transparent; min-height:52px; }
+#rs .rs-tabs [aria-current] { color:white; border-color:#ff681f; }
+#rs h3 { font:800 clamp(28px,5vw,36px)/1 'Barlow Condensed',sans-serif; text-transform:uppercase; margin:0 0 12px; }
+#rs h4 { font:600 17px/1.25 'Barlow Semi Condensed',sans-serif; margin:12px 0 8px; }
+#rs label { display:block; font-weight:600; margin:10px 0; }
+#rs label > :is(input,textarea,select) { display:block; margin-top:4px; }
+#rs .rs-row input { font-weight:600; font-size:18px; }
+#rs #rs-add,#rs #rs-text,#rs #rs-back { color:white; background:var(--ink); width:100%; border:0; text-transform:uppercase; }
+#rs #rs-add { margin:10px 0 12px; }
+#rs .rs-actions { display:flex; gap:10px; padding:12px 0; background:white; position:sticky; bottom:0; z-index:2; }
+#rs .rs-actions button { flex:1; min-width:0; min-height:48px; padding:10px 4px; }
+#rs #rs-back { flex:0 0 25%; }
+#rs .rs-picks { gap:6px; }
+#rs .rs-picks button { border:1px solid #aba9a2; color:var(--ink); line-height:1.15; padding:0; font-size:15px; }
+#rs .rs-picks button[aria-pressed=true] { background:var(--ink); color:white; outline:2px solid var(--ink); outline-offset:-2px; }
+#rs-colors span { display:block; height:32px; margin-bottom:3px; }
+#rs #rs-colors button { padding-bottom:4px; }
+#rs #rs-colors [aria-pressed=true] span::after { content:'✓'; float:right; color:white; background:#222; border:1px solid white; margin:4px; width:21px; line-height:21px; }
+.rs-between { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+#rs .rs-between button { text-decoration:underline; color:#8e330a; }
+#rs .rs-note { margin:10px 0; font-size:15px; }
+#rs details { border-top:1px solid #ccc; }
+#rs summary span { float:right; color:#646464; font-size:14px; }
+#rs-parts { display:grid; grid-template-columns:1.9fr 1fr 1fr; gap:8px; align-items:center; }
+#rs-parts :is(input,b:not(:first-child)) { text-align:center; }
+#rs-fields { display:block; }
+.rs-review { background:var(--paper); border-left:4px solid #ff681f; padding:4px 12px; }
+.rs-review pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; }
+#rs-selection { overflow-wrap:anywhere; margin-bottom:10px; }
+#rs-status:not(:empty) { margin-top:10px; }
+#rs input,#rs textarea { scroll-margin-block:100px; }
+
+@media (max-width:880px) {
+  #run-sheet:has(.rs-tabs button:not(:first-child)[aria-current]) .wrap > :first-child > :is(h2,p,.legend) { display:none; }
+}
+#rs-review-parts:empty { display:none; }
+#rs .rs-review pre { margin:0 0 10px; }
+
+@media (max-width: 880px) { #rs { scroll-margin-top: -36px; } }

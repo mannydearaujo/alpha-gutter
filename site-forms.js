@@ -54,7 +54,12 @@
       nodes.forEach(n => errMsg.append(n));
       errMsg.style.display = "block";
       const el = fieldName && form.elements[fieldName];
-      if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); }
+      if (el) {
+        const group = el.closest("details");
+        if (group) group.open = true;
+        el.setAttribute("aria-invalid", "true");
+        el.focus();
+      }
     };
 
     const markStarted = () => {
@@ -105,7 +110,7 @@
       Object.keys(optional).forEach(key => {
         if (form.elements[optional[key]]) data[key] = value(optional[key]) || "—";
       });
-      const sheet = form.querySelector("#rs-attached:not([hidden]) pre");
+      const sheet = form.querySelector("#rs-attached:not([hidden]) pre, #rs-review");
       if (sheet) data["Job Details"] = [sheet.textContent, value("details")].filter(Boolean).join("\n\n");
       if (email) data.email = email;
       data.Page = window.location.pathname;

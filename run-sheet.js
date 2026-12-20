@@ -6,24 +6,90 @@
   const status = id('rs-status');
   const manual = id('rs-manual');
   const quote = id('qform');
-  const fields = ['town', 'size', 'finish', 'speed', 'needed', 'corners', 'downspouts23', 'downspouts34', 'elbows23', 'elbows34', 'hardware'];
-  // Keep these optional controls in sync with the original quote fields in both directions.
-  for (const key of fields) {
-    const source = id('f-' + key);
-    const label = document.createElement('label');
-    label.textContent = source.labels[0].textContent;
-    const input = source.cloneNode(true);
-    input.id = 'rs-' + key;
-    input.removeAttribute('name');
-    input.value = source.value;
-    input.addEventListener('input', () => {
-      source.value = input.value;
-      source.dispatchEvent(new Event('input', {bubbles: true}));
-    });
-    source.addEventListener('input', () => { input.value = source.value; clearMessage(); });
-    label.append(input);
-    id(['size', 'finish'].includes(key) ? 'rs-material' : 'rs-fields').append(label);
+  const groups = {
+    material: ['size'], custom: ['finish'], parts: ['downspouts23', 'downspouts34', 'elbows23', 'elbows34'],
+    fields: ['corners', 'hardware'], delivery: ['speed', 'needed', 'details'],
+    contact: ['name', 'phone', 'town'], extra: ['company', 'email', 'buyer', 'reply']
+  };
+  const fields = Object.values(groups).flat();
+  for (const [group, keys] of Object.entries(groups)) {
+    const container = id('rs-' + group);
+    for (const key of keys) {
+      const source = id('f-' + key);
+      const input = source.cloneNode(true);
+      input.id = 'rs-' + key;
+      input.value = source.value;
+      const title = key === 'details' ? 'Job notes' : source.labels[0].textContent;
+      if (key === 'details') input.placeholder = 'Parking, truck access or mixed sizes';
+      if (group === 'parts') {
+        if (key.endsWith('23')) {
+          const heading = document.createElement('strong');
+          heading.textContent = key.startsWith('down') ? 'Downspouts (10 ft)' : 'Elbows';
+          container.append(heading);
+        }
+        input.setAttribute('aria-label', title);
+        input.placeholder = '0';
+        container.append(input);
+      } else {
+        const label = document.createElement('label');
+        label.append(title, input);
+        container.append(label);
+      }
+      input.addEventListener('input', () => {
+        source.value = input.value;
+        source.dispatchEvent(new Event('input', {bubbles: true}));
+      });
+      source.addEventListener('input', () => {
+        if (source.value !== input.value) input.value = source.value;
+        if (key === 'size' || key === 'finish') renderChoices();
+        clearMessage();
+      });
+    }
   }
+
+  const choices = [];
+  function choice(container, field, value, title, color) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    if (color) {
+      const chip = document.createElement('span');
+      chip.style.backgroundColor = color;
+      button.append(chip);
+    }
+    button.append(title);
+    button.onclick = () => {
+      field.value = field.value === value ? (field === size ? size.options[0].value : '') : value;
+      field.dispatchEvent(new Event('input', {bubbles: true}));
+    };
+    container.append(button);
+    choices.push({button, field, value});
+  }
+  const size = id('rs-size'), finish = id('rs-finish');
+  [...size.options].slice(1).forEach((o, i) => choice(id('rs-sizes'), size, o.value, ['5″ K-style','6″ K-style','Both'][i]));
+  const samples = [...document.querySelectorAll('#colors .swatch')];
+  const priority = ['White','Black','Almond','Charcoal','Musket Brown','Bronze'];
+  const rank = el => priority.indexOf(el.textContent.trim()) < 0 ? 99 : priority.indexOf(el.textContent.trim());
+  samples.sort((a,b) => rank(a) - rank(b)).forEach(el => {
+    const name = el.textContent.trim();
+    choice(id('rs-colors'), finish, name, name, el.firstElementChild.style.backgroundColor);
+  });
+  let expanded = false;
+  function renderChoices() {
+    let matched = false;
+    for (const {button, field, value} of choices) {
+      const active = field.value.trim().toLowerCase() === value.toLowerCase();
+      button.setAttribute('aria-pressed', active);
+      if (field === finish) {
+        matched ||= active;
+        button.hidden = !expanded && !active && !priority.includes(value);
+      }
+    }
+    id('rs-custom').hidden = !expanded && (!finish.value || matched);
+    id('rs-expand').textContent = expanded ? 'Show fewer' : 'All ' + samples.length + ' samples';
+    id('rs-expand').setAttribute('aria-expanded', expanded);
+  }
+  id('rs-expand').onclick = () => { expanded = !expanded; renderChoices(); };
+  renderChoices();
 
   function clearMessage() {
     manual.hidden = true;
@@ -72,7 +138,7 @@
     let count = 0, total = 0, longest = 0, error;
     const runs = [];
     Array.from(rows.children).forEach((row, i) => {
-      const [ft, label, qty] = row.querySelectorAll('input');
+      const [label, ft, qty] = row.querySelectorAll('input');
       label.placeholder = ['Front', 'Back', 'Garage'][i] || 'Run ' + (i + 1);
       for (const el of row.children) {
         el.setAttribute('aria-label', el.getAttribute('aria-label').split(',')[0] + ', row ' + (i + 1));
@@ -97,20 +163,31 @@
     id('rs-total').textContent = error ? '—' : measure(total);
     id('rs-long').textContent = error ? '—' : measure(longest);
     if (error) status.textContent = error.message;
-    if (!count && !error) error = {input: rows.querySelector('input'), message: 'Add at least one run length.'};
+    if (!count && !error) error = {input: rows.querySelectorAll('input')[1], message: 'Add at least one run length.'};
     diagram(error ? [] : runs, longest);
     const list = runs.map(run => run.name + ' — ' + run.quantity + ' × ' + measure(run.length));
     list.push(count + (count === 1 ? ' piece' : ' pieces') + ' · ' + measure(total) + ' total', 'Longest run — ' + measure(longest));
     const text = list.join('\n');
+    id('rs-review').textContent = text;
+    const parts = [...groups.parts, ...groups.fields, ...groups.delivery].map(key => {
+      const field = id('rs-' + key);
+      const label = field.getAttribute('aria-label') || field.labels[0].firstChild.textContent;
+      return field.value.trim() ? label + ' — ' + field.value.trim() : '';
+    });
+    id('rs-review-parts').textContent = parts.filter(Boolean).join('\n');
+    id('rs-summary').textContent = list.at(-2);
+    id('rs-selection').textContent = (size.selectedIndex ? size.value : 'Size undecided') + ' / ' + (finish.value || 'Color undecided');
     attached.querySelector('pre').textContent = error ? error.message : text;
     return {text, error};
   }
 
-  function validSheet() {
+  function validSheet(checkParts = true) {
     const {text, error} = update();
     if (!error) {
-      const invalidPart = id('rs-fields').querySelector('input:invalid');
-      if (invalidPart) {
+      const invalidPart = id('rs-parts').querySelector('input:invalid');
+      if (checkParts && invalidPart) {
+        sheet.closest('[data-panel]').hidden = false;
+        if (step !== 1) go(1);
         id('rs-options').open = true;
         invalidPart.reportValidity();
         return;
@@ -119,6 +196,7 @@
     }
     const runPanel = sheet.closest('[data-panel]');
     if (runPanel) runPanel.hidden = false;
+    if (step !== 0) go(0);
     error.input.focus();
     status.textContent = error.message;
   }
@@ -129,29 +207,48 @@
     row.querySelector('input').focus();
   };
   sheet.addEventListener('input', update);
-  id('rs-quote').onclick = () => {
-    if (!validSheet()) return;
-    const panel = quote.closest('[data-panel]');
-    if (panel) {
-      panel.hidden = false;
-      panel.opener = id('rs-quote');
+  const tabs = [...sheet.querySelectorAll('.rs-tabs button')];
+  const steps = [...sheet.querySelectorAll('.rs-step')];
+  let step = 0;
+  function go(next) {
+    if (next > step && !validSheet(next === 2)) return;
+    step = next;
+    steps.forEach((panel, i) => {
+      panel.hidden = i !== step;
+      if (i === step) tabs[i].setAttribute('aria-current', 'step');
+      else tabs[i].removeAttribute('aria-current');
+    });
+    id('rs-next').hidden = step === 2;
+    id('rs-back').hidden = step !== 1;
+    id('rs-next').textContent = step === 0 ? 'Next · Materials' : 'Next · Contact';
+    id('rs-send').hidden = id('rs-text').hidden = step !== 2;
+    if (step === 2) {
+      attached.hidden = false;
+      id('rs-pending').hidden = true;
+      window.alphaTrackLead?.('quote_request_click', 'run sheet');
     }
-    attached.hidden = false;
-    id('rs-pending').hidden = true;
-    if (id('f-speed').value || fields.slice(5).some(key => id('f-' + key).value)) {
-      quote.querySelector('.run-options').open = true;
+    clearMessage();
+    steps[step].querySelector('h3').focus({preventScroll:true});
+    (step === 0 || window.innerWidth > 880 ? sheet.closest('[data-panel]') : sheet).scrollIntoView({block:'start'});
+  }
+  tabs.forEach((tab, i) => tab.onclick = () => go(i));
+  id('rs-edit').onclick = id('rs-back').onclick = () => go(0);
+  id('rs-next').onclick = () => go(step + 1);
+  sheet.addEventListener('submit', event => {
+    const advancing = step !== 2;
+    if (advancing || !validSheet()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (advancing) go(step + 1);
     }
-    window.alphaTrackLead?.('quote_request_click', 'run sheet');
-    id('f-name').focus({preventScroll: true});
-    quote.scrollIntoView({block: 'start'});
-  };
+  }, true);
   id('rs-remove').onclick = () => {
     attached.hidden = true;
     update();
     id('f-details').focus();
   };
   quote.addEventListener('submit', e => {
-    if (!attached.hidden && !validSheet()) {
+    if (!attached.hidden && !validSheet(false)) {
       e.preventDefault();
       e.stopImmediatePropagation();
     }
@@ -164,7 +261,7 @@
     for (const key of fields) {
       const field = id('f-' + key);
       if (field.value.trim() && !(key === 'size' && !field.selectedIndex)) {
-        lines.push(field.labels[0].textContent + ' — ' + field.value.trim());
+        lines.push((key === 'details' ? 'Job notes' : field.labels[0].textContent.replace(' *', '')) + ' — ' + field.value.trim());
       }
     }
     return lines.join('\n');
@@ -205,7 +302,6 @@
     window.print();
   };
 
-  addRow();
   addRow();
   update();
   document.querySelector('.run-sheet .example').hidden = true;
