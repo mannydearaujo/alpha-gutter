@@ -79,6 +79,12 @@
         return;
       }
 
+      const invalidPart = form.querySelector('.run-options input[type="number"]:invalid');
+      if (invalidPart) {
+        invalidPart.closest('details').open = true;
+        showError(["Use whole numbers of zero or more for parts."], invalidPart.name);
+        return;
+      }
       if (email && !form.elements.email.validity.valid) {
         showError(["Check your email address or leave it blank for a phone reply."], "email");
         return;
@@ -92,8 +98,9 @@
         Company: "company", "Gutter Size": "gutter_size",
         "Job Town": "job_town", "Job Details": "details",
         "Gutter Color": "finish", "Needed By": "needed", "Ordering As": "buyer",
-        "Preferred Reply": "reply", "Delivery Request": "speed", "Leaf Protection": "protection",
-        Downspouts: "downspouts", "Elbows and Miters": "corners", "End Caps, Outlets and Hangers": "hardware"
+        "Preferred Reply": "reply", "Delivery Request": "speed",
+        "10 ft downspouts 2×3": "downspouts23", "10 ft downspouts 3×4": "downspouts34",
+        "Elbows 2×3": "elbows23", "Elbows 3×4": "elbows34", "Elbow types and miters": "corners", "End Caps, Outlets and Hangers": "hardware"
       };
       Object.keys(optional).forEach(key => {
         if (form.elements[optional[key]]) data[key] = value(optional[key]) || "—";

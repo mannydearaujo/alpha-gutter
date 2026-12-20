@@ -6,7 +6,7 @@
   const status = id('rs-status');
   const manual = id('rs-manual');
   const quote = id('qform');
-  const fields = ['town', 'size', 'finish', 'speed', 'needed', 'protection', 'downspouts', 'corners', 'hardware'];
+  const fields = ['town', 'size', 'finish', 'speed', 'needed', 'corners', 'downspouts23', 'downspouts34', 'elbows23', 'elbows34', 'hardware'];
   // Keep these optional controls in sync with the original quote fields in both directions.
   for (const key of fields) {
     const source = id('f-' + key);
@@ -43,7 +43,7 @@
     return row;
   }
 
-  const measure = n => Math.floor(n / 12) + ' ft' + (n % 12 ? ' ' + n % 12 + ' in' : '');
+  const measure = n => n + ' ft';
   const example = id('rs-example').cloneNode(true);
   function diagram(runs, longest) {
     const box = id('rs-example');
@@ -72,23 +72,21 @@
     let count = 0, total = 0, longest = 0, error;
     const runs = [];
     Array.from(rows.children).forEach((row, i) => {
-      const [label, qty, ft, inch] = row.querySelectorAll('input');
+      const [ft, label, qty] = row.querySelectorAll('input');
       label.placeholder = ['Front', 'Back', 'Garage'][i] || 'Run ' + (i + 1);
       for (const el of row.children) {
         el.setAttribute('aria-label', el.getAttribute('aria-label').split(',')[0] + ', row ' + (i + 1));
         el.removeAttribute('aria-invalid');
       }
       const name = label.value.trim();
-      if (!name && !ft.value && !inch.value && (!qty.value || qty.value === '1')) return;
-      const length = Number(ft.value) * 12 + Number(inch.value);
+      if (!name && !ft.value && (!qty.value || qty.value === '1')) return;
+      const length = Number(ft.value);
       function invalid(input, message) {
         input.setAttribute('aria-invalid', 'true');
         if (!error) error = {input, message: 'Row ' + (i + 1) + '. ' + message};
       }
       if (!/^\d{1,4}$/.test(qty.value) || !Number(qty.value)) return invalid(qty, 'Enter a quantity from 1 to 9999.');
-      if (!/^\d{0,5}$/.test(ft.value)) return invalid(ft, 'Use whole feet and enter inches separately.');
-      if (!/^\d{0,2}$/.test(inch.value) || Number(inch.value) > 11) return invalid(inch, 'Enter 0 through 11 inches.');
-      if (!length) return invalid(ft, 'Enter a length in feet or inches.');
+      if (!/^\d{1,5}$/.test(ft.value) || !length) return invalid(ft, 'Enter a positive length in whole feet.');
       count += Number(qty.value);
       total += length * Number(qty.value);
       longest = Math.max(longest, length);
@@ -99,7 +97,7 @@
     id('rs-total').textContent = error ? '—' : measure(total);
     id('rs-long').textContent = error ? '—' : measure(longest);
     if (error) status.textContent = error.message;
-    if (!count && !error) error = {input: rows.querySelectorAll('input')[2], message: 'Add at least one run length.'};
+    if (!count && !error) error = {input: rows.querySelector('input'), message: 'Add at least one run length.'};
     diagram(error ? [] : runs, longest);
     const list = runs.map(run => run.name + ' — ' + run.quantity + ' × ' + measure(run.length));
     list.push(count + (count === 1 ? ' piece' : ' pieces') + ' · ' + measure(total) + ' total', 'Longest run — ' + measure(longest));
@@ -110,7 +108,15 @@
 
   function validSheet() {
     const {text, error} = update();
-    if (!error) return text;
+    if (!error) {
+      const invalidPart = id('rs-fields').querySelector('input:invalid');
+      if (invalidPart) {
+        id('rs-options').open = true;
+        invalidPart.reportValidity();
+        return;
+      }
+      return text;
+    }
     const runPanel = sheet.closest('[data-panel]');
     if (runPanel) runPanel.hidden = false;
     error.input.focus();

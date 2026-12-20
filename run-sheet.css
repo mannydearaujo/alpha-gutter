@@ -22,8 +22,8 @@
   cursor: pointer;
 }
 #rs button:not(.btn):hover, #rs-attached button:hover { text-decoration: underline; }
-.rs-grid { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 14%) 44px; gap: 8px; align-items: center; }
-.rs-grid > :not(:first-child) { text-align: center; }
+.rs-grid { display: grid; grid-template-columns: 20% minmax(0, 1fr) 18% 44px; gap: 8px; align-items: center; }
+.rs-grid > :not(:nth-child(2)) { text-align: center; }
 .rs-labels, .rs-totals { font: 600 1rem 'Barlow Semi Condensed', sans-serif; }
 .rs-row { margin-top: 8px; }
 #rs :is(input, select, textarea) {
@@ -55,7 +55,7 @@
 #rs summary span { font-weight: 400; }
 #rs-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
 #rs-fields label { font-weight: 600; }
-#rs-fields label:nth-child(n+7) { grid-column: 1 / -1; }
+#rs-fields label:last-child { grid-column: 1 / -1; }
 #rs-status:not(:empty) { color: var(--orange-dark); font-weight: 600; padding-bottom: 12px; }
 .rs-actions,.rs-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 #rs-text { border: 1px solid var(--ink); color: var(--ink); background: white; }
@@ -72,7 +72,7 @@
 }
 @media (max-width: 520px) {
   #rs { --pad: 12px; margin-inline: -8px; }
-  .rs-grid { gap: 4px; grid-template-columns: minmax(0,1fr) repeat(3, max(44px,15%)) 44px; }
+  .rs-grid { gap: 4px; grid-template-columns: max(52px,20%) minmax(0,1fr) max(44px,18%) 44px; }
   .rs-actions { gap: 8px; }
   #rs .btn { padding: 10px 3px; white-space: normal; min-height: 48px; }
   #rs-fields { grid-template-columns: minmax(0,1fr); }
