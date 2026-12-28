@@ -10,6 +10,10 @@ content; when you change one, change the other.
 - Phone 508-496-5173, email info@alphagutterco.com. Service regions: Southcoast MA, Metro West,
   Greater Boston.
 
+## Keep private
+- This repo is public. Plans, pricing, customer details, analytics numbers and internal notes never go here. They live in
+  the vault at `01-projects/alpha-gutter-website/`. Never force-add an ignored file.
+
 ## Stack and deploy
 - Plain static HTML, no build step, no `package.json`. Base styles are inline. The 19 active pages share /site-layout.css for layout and interaction styles.
 - Hosted on **GitHub Pages** from `main` (`CNAME` = alphagutterco.com). A push to `main` is a live
