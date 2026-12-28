@@ -1,2 +1,17 @@
 graphify-out/
 graph.json
+
+# Business strategy and internal documents. This repo is public, never commit these.
+/strategy/
+/internal/
+/business/
+/clients/
+*-strategy*.md
+*-pricing*.md
+*business-plan*
+*proposal*.md
+*.docx
+*.xlsx
+*.pptx
+*.csv
+CLAUDE.local.md
