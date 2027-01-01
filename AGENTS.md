@@ -1,7 +1,7 @@
 # Alpha Seamless Gutter website (alphagutterco.com)
 
-Project facts for any agent working in this repo. `AGENTS.md` and `CLAUDE.md` carry the same
-content; when you change one, change the other.
+Project facts for any agent working in this repo. Edit only `AGENTS.md`;
+`CLAUDE.md` just loads it.
 
 ## What this is
 - Marketing site for Alpha Seamless Gutter, LLC: a B2B **supplier** that fabricates seamless 5" and
@@ -96,7 +96,7 @@ Your project record is `VAULT/01-projects/<project>/`, matched by repo name:
 1. Read `VAULT/00-brain/SOURCE-OF-TRUTH.md` (ordering + safety rules).
 2. Read this project's `VAULT/01-projects/<project>/`: CURRENT-STATE.md, then TASKS.md,
    HANDOFF.md, CONTEXT.md. That is the truth for context, decisions, and open work.
-3. Read this repo's local AGENTS.md (Codex) / CLAUDE.md (Claude).
+3. Read this repo's `AGENTS.md`, the shared instructions for Claude and Codex.
 4. If `graphify-out/graph.json` exists, use `graphify query/path/explain` before broad file reads.
 5. Restate the current state + top open tasks, and confirm the task, before changing code.
 
